@@ -28,6 +28,11 @@ class ExpansaoRedesTest(unittest.TestCase):
         self.assertGreaterEqual(len(particao), 2)
         self.assertEqual(sum(particao.sizes()), self.grafo.vcount())
 
+    def test_infomap_detecta_comunidades(self):
+        particao = detectar_comunidades(self.grafo, "infomap", semente=7)
+        self.assertGreaterEqual(len(particao), 1)
+        self.assertEqual(sum(particao.sizes()), self.grafo.vcount())
+
     def test_louvain_respeita_semente(self):
         primeira = detectar_comunidades(self.grafo, "louvain", semente=7)
         segunda = detectar_comunidades(self.grafo, "louvain", semente=7)

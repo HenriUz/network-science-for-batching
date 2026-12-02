@@ -2,9 +2,9 @@
 
     B0  Crescimento por oferta      (sem rede: abre corredores em ordem de oferta total)
     H1  Descascamento de corredores (Charikar adaptado ao grafo pedido--corredor G_OA)
-    H2  Comunidades de pedidos      (Leiden em G_O com afinidade por corredores + reparo)
+    H2  Comunidades de pedidos      (Leiden, Louvain ou Infomap em G_O + reparo)
     H3  Crescimento guiado por G_A  (abre o corredor mais conectado ao conjunto atual)
-    H4  Comunidades de corredores   (Leiden em G_A + descascamento dentro de cada comunidade)
+    H4  Comunidades de corredores   (Leiden, Louvain ou Infomap em G_A + descascamento)
 
 Todas usam o mesmo seletor de pedidos e o mesmo decodificador de corredores,
 para que as diferenças venham apenas da informação de rede usada.
@@ -379,9 +379,11 @@ def executar_todas(inst: Instancia, k: int = 10) -> list[Solucao]:
         ("H1", lambda: descascamento(n), 0.0),
         ("H2", lambda: comunidades_pedidos(n, G_O), t_GO),
         ("H2-LOUVAIN", lambda: comunidades_pedidos(n, G_O, algoritmo="louvain"), t_GO),
+        ("H2-INFOMAP", lambda: comunidades_pedidos(n, G_O, algoritmo="infomap"), t_GO),
         ("H3", lambda: crescimento_guiado(n, G_A), t_GA),
         ("H4", lambda: comunidades_corredores(n, G_A), t_GA),
         ("H4-LOUVAIN", lambda: comunidades_corredores(n, G_A, algoritmo="louvain"), t_GA),
+        ("H4-INFOMAP", lambda: comunidades_corredores(n, G_A, algoritmo="infomap"), t_GA),
     ]:
         s = f()
         if s is not None:
