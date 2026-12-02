@@ -48,7 +48,7 @@ git clone https://github.com/mercadolibre/challenge-sbpo-2025
 | `dicionario_dados_datasets.md` | Dicionário conjunto: formato oficial Mercado Livre, arquivos locais e dados originais e convertidos da Zalando. |
 | `gerar_tabelas.py` | Tabelas LaTeX do texto a partir dos CSVs. |
 | `desenhar_grafos.py` | Figura dos grafos de demanda (instâncias A-0001 e A-0017). |
-| `comparar_comunidades.py` | Compara Leiden e Louvain em G_O e G_A, incluindo modularidade, tamanhos e NMI. |
+| `comparar_comunidades.py` | Compara Leiden, Louvain e Infomap em G_O e G_A, incluindo modularidade, tamanhos e NMI. |
 | `comparar_metricas_crescimento.py` | Ablation de critérios de H3: força/grau locais e rankings por força, grau, PageRank e k-core; mede viabilidade, razão e perfil de centralidade dos corredores selecionados. |
 | `results/metricas_crescimento/README.md` | Dicionário dos arquivos da ablação, método de comparação, síntese dos resultados e instruções para reproduzi-los com as instâncias oficiais e BKS. |
 
@@ -68,7 +68,7 @@ python caracterizar_redes.py $REPO/datasets resultados/redes_caracterizacao.csv 
 python rodar_heuristicas.py $REPO resultados/heuristicas_resultados.csv        # ~40 min em 2 núcleos
 python rodar_heuristicas.py $REPO resultados/heuristicas_x.csv x               # um conjunto só
 
-# comparação controlada de comunidades em uma instância
+# comparação controlada de Leiden, Louvain e Infomap em uma instância
 python comparar_comunidades.py $REPO/datasets/a/instance_0005.txt resultados/comunidades.csv 10
 
 # ablação de métricas para priorizar corredores na H3

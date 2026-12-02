@@ -218,10 +218,12 @@ def detectar_comunidades(
     resolucao: float = 1.0,
     semente: int = 0,
 ):
-    """Detecta comunidades por Leiden ou Louvain.
+    """Detecta comunidades por Leiden, Louvain ou Infomap.
 
     Louvain nao oferece resolucao de RBConfiguration; usa a modulacao
     padrao de igraph. O retorno segue o formato de membership do igraph.
+    Infomap usa percursos aleatorios para identificar grupos que minimizam
+    o comprimento esperado da descricao dos fluxos na rede.
     """
     if g.ecount() == 0:
         membership = list(range(g.vcount()))
@@ -229,8 +231,11 @@ def detectar_comunidades(
     if algoritmo.lower() == "louvain":
         ig.set_random_number_generator(random.Random(semente))
         return g.community_multilevel(weights="weight", return_levels=False)
+    if algoritmo.lower() == "infomap":
+        ig.set_random_number_generator(random.Random(semente))
+        return g.community_infomap(edge_weights="weight")
     if algoritmo.lower() != "leiden":
-        raise ValueError("algoritmo deve ser 'leiden' ou 'louvain'")
+        raise ValueError("algoritmo deve ser 'leiden', 'louvain' ou 'infomap'")
     return la.find_partition(
         g,
         la.RBConfigurationVertexPartition,
