@@ -1,0 +1,211 @@
+{
+  "fractions": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "random_seeds": [
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054
+  ],
+  "random_generator": "numpy.random.default_rng(seed).permutation(N)",
+  "removal_count": "max(0, int(round(N * f))); Python ties-to-even",
+  "ranking": "static original weighted strength, descending; stable ties by vertex index",
+  "random_prefixes": "one random permutation per seed, nested prefixes for fractions",
+  "within_instance_std": "sample standard deviation (ddof=1) across seeds",
+  "between_instance_std": "sample standard deviation across instance-level values",
+  "total_seconds": 375.331,
+  "instances": [
+    {
+      "instance": "instance_0001",
+      "nodes": 61,
+      "edges": 511,
+      "graph_build_seconds": 0.002,
+      "attack_seconds": 0.001,
+      "random_reference_seconds": 0.011
+    },
+    {
+      "instance": "instance_0002",
+      "nodes": 7,
+      "edges": 3,
+      "graph_build_seconds": 0.001,
+      "attack_seconds": 0.0,
+      "random_reference_seconds": 0.002
+    },
+    {
+      "instance": "instance_0003",
+      "nodes": 82,
+      "edges": 1174,
+      "graph_build_seconds": 0.004,
+      "attack_seconds": 0.001,
+      "random_reference_seconds": 0.018
+    },
+    {
+      "instance": "instance_0004",
+      "nodes": 16,
+      "edges": 56,
+      "graph_build_seconds": 0.001,
+      "attack_seconds": 0.0,
+      "random_reference_seconds": 0.004
+    },
+    {
+      "instance": "instance_0005",
+      "nodes": 2625,
+      "edges": 1259983,
+      "graph_build_seconds": 0.654,
+      "attack_seconds": 0.802,
+      "random_reference_seconds": 24.513
+    },
+    {
+      "instance": "instance_0006",
+      "nodes": 10341,
+      "edges": 5364400,
+      "graph_build_seconds": 3.306,
+      "attack_seconds": 3.478,
+      "random_reference_seconds": 137.309
+    },
+    {
+      "instance": "instance_0007",
+      "nodes": 8320,
+      "edges": 3223167,
+      "graph_build_seconds": 1.712,
+      "attack_seconds": 2.113,
+      "random_reference_seconds": 72.391
+    },
+    {
+      "instance": "instance_0008",
+      "nodes": 2185,
+      "edges": 899311,
+      "graph_build_seconds": 0.479,
+      "attack_seconds": 0.59,
+      "random_reference_seconds": 16.237
+    },
+    {
+      "instance": "instance_0009",
+      "nodes": 70,
+      "edges": 448,
+      "graph_build_seconds": 0.02,
+      "attack_seconds": 0.0,
+      "random_reference_seconds": 0.01
+    },
+    {
+      "instance": "instance_0010",
+      "nodes": 1602,
+      "edges": 202774,
+      "graph_build_seconds": 0.093,
+      "attack_seconds": 0.088,
+      "random_reference_seconds": 3.103
+    },
+    {
+      "instance": "instance_0011",
+      "nodes": 1029,
+      "edges": 99882,
+      "graph_build_seconds": 0.051,
+      "attack_seconds": 0.053,
+      "random_reference_seconds": 1.492
+    },
+    {
+      "instance": "instance_0012",
+      "nodes": 133,
+      "edges": 1796,
+      "graph_build_seconds": 0.003,
+      "attack_seconds": 0.002,
+      "random_reference_seconds": 0.026
+    },
+    {
+      "instance": "instance_0013",
+      "nodes": 8375,
+      "edges": 1034141,
+      "graph_build_seconds": 0.526,
+      "attack_seconds": 0.546,
+      "random_reference_seconds": 20.837
+    },
+    {
+      "instance": "instance_0014",
+      "nodes": 12402,
+      "edges": 2376005,
+      "graph_build_seconds": 1.255,
+      "attack_seconds": 1.286,
+      "random_reference_seconds": 50.533
+    },
+    {
+      "instance": "instance_0015",
+      "nodes": 7367,
+      "edges": 972224,
+      "graph_build_seconds": 0.504,
+      "attack_seconds": 0.502,
+      "random_reference_seconds": 18.624
+    },
+    {
+      "instance": "instance_0016",
+      "nodes": 1108,
+      "edges": 77654,
+      "graph_build_seconds": 0.047,
+      "attack_seconds": 0.039,
+      "random_reference_seconds": 1.106
+    },
+    {
+      "instance": "instance_0017",
+      "nodes": 417,
+      "edges": 10355,
+      "graph_build_seconds": 0.005,
+      "attack_seconds": 0.004,
+      "random_reference_seconds": 0.142
+    },
+    {
+      "instance": "instance_0018",
+      "nodes": 2682,
+      "edges": 266539,
+      "graph_build_seconds": 0.105,
+      "attack_seconds": 0.129,
+      "random_reference_seconds": 4.333
+    },
+    {
+      "instance": "instance_0019",
+      "nodes": 2257,
+      "edges": 342817,
+      "graph_build_seconds": 0.153,
+      "attack_seconds": 0.176,
+      "random_reference_seconds": 5.593
+    },
+    {
+      "instance": "instance_0020",
+      "nodes": 5,
+      "edges": 10,
+      "graph_build_seconds": 0.003,
+      "attack_seconds": 0.0,
+      "random_reference_seconds": 0.002
+    }
+  ]
+}

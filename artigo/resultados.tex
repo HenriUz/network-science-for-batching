@@ -1,0 +1,369 @@
+\section{Resultados e Discussão}
+\label{resultados}
+
+\subsection{Desempenho geral em relação à BKS}
+
+A Tabela~\ref{tab:resultado_geral} resume os resultados para as 50 instâncias
+oficiais, incluindo a execução adicional de TS. H1 apresentou o menor
+\textit{gap} médio e mediano. A coluna \textit{Melhor} conta as instâncias em
+que o método alcançou a maior razão; empates são contabilizados para cada
+método empatado.
+
+\begin{table*}[htbp]
+\centering
+\caption{Desempenho dos métodos na onda única nas 50 instâncias oficiais. TS foi executada com semente e parâmetros fixos descritos na metodologia.}
+\label{tab:resultado_geral}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Método} & \textbf{Gap médio (\%)} & \textbf{Gap mediano (\%)} &
+\textbf{BKS atingida} & \textbf{Melhor (n)} & \textbf{Tempo médio (s)} \\
+\hline
+B0 & 22,32 & 17,72 & 2/50 & 3 & 0,10 \\
+TS & 7,71 & 4,10 & 9/50 & 25 & 4,32 \\
+H1 & \textbf{5,99} & \textbf{2,26} & 14/50 & \textbf{32} & 5,13 \\
+H2 (Leiden) & 17,27 & 13,80 & 9/50 & 10 & 28,18 \\
+H2 (Louvain) & 32,80 & 31,68 & 6/50 & 7 & 11,52 \\
+H2 (Infomap) & 41,85 & 30,94 & 6/50 & 6 & 18,60 \\
+H3 (força local) & 11,67 & 8,44 & 8/50 & 10 & 9,44 \\
+H4 (Leiden) & 7,31 & 3,35 & 14/50 & 30 & 13,03 \\
+H4 (Louvain) & 8,07 & 4,49 & 14/50 & 27 & 6,58 \\
+H4 (Infomap) & 8,37 & 4,43 & 13/50 & 28 & 4,81 \\
+\hline
+\end{tabular}
+\end{table*}
+
+H1 continua com o melhor resultado agregado: \textit{gap} médio de
+$5{,}99\%$, mediano de $2{,}26\%$ e 14 BKS em 50 instâncias. TS obteve
+\textit{gap} médio de $7{,}71\%$, mediano de $4{,}10\%$ e nove BKS; H4
+(Leiden) teve média de $7{,}31\%$ e também 14 BKS. Em comparação pareada,
+TS melhorou ou empatou com B0 em todas as instâncias (40 vitórias e 10
+empates), reduzindo o \textit{gap} médio em $14{,}61$ pontos percentuais.
+Como TS começa pela solução B0 e mantém a melhor solução encontrada, essa
+ausência de derrotas é uma propriedade do desenho da busca; as 40 melhorias
+mostram que a busca local refinou B0 em boa parte dos casos.
+
+Contra H1, TS teve \textit{gap} menor em 17 instâncias, empatou em 10 e foi
+pior em 23. A média de TS foi $1{,}72$ ponto percentual maior, mas o teste
+bilateral de Wilcoxon pareado não indicou diferença significativa
+($p=0{,}519$; $p_{\mathrm{Holm}}=1{,}000$ ao considerar as nove comparações
+de TS com os demais métodos). Assim, H1 permanece numericamente à frente no
+agregado e atinge mais BKS, mas estes dados não demonstram superioridade
+estatística de H1 sobre TS. A comparação TS--B0 foi significativa mesmo após
+Holm ($p_{\mathrm{Holm}}=3{,}21\times10^{-7}$). Os tempos são indicativos de
+uma execução por método e não devem ser tratados como benchmark independente
+de hardware.
+
+O padrão é compatível com uma contribuição prática da estrutura relacional,
+mas não demonstra que a Ciência de Redes, isoladamente, causou a melhora:
+B0, TS e H1 diferem na estratégia de busca e na representação. Em particular,
+TS é uma busca sem informação de rede, iniciada em B0; a comparação mais
+controlada do efeito de uma medida de rede continua sendo a ablação da H3,
+que mantém a heurística e altera apenas a regra de prioridade.
+
+\subsection{Variação entre conjuntos}
+
+A Tabela~\ref{tab:resultado_conjuntos} mostra diferenças entre conjuntos:
+H1 liderou em A e X, enquanto TS teve o menor \textit{gap} médio em B. As
+comparações por conjunto são descritivas, pois cada grupo contém somente 15
+ou 20 instâncias.
+
+\begin{table}[htbp]
+\centering
+\caption{Gap médio e BKS atingidas por conjunto para B0, TS, H1 e H4 (Leiden).}
+\label{tab:resultado_conjuntos}
+\small
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Conjunto} & \textbf{Instâncias} & \textbf{B0: gap (\%)} &
+\textbf{TS: gap (\%) / BKS} & \textbf{H1: gap (\%) / BKS} &
+\textbf{H4: gap (\%) / BKS} \\
+\hline
+A & 20 & 26,82 & 10,86 / 7/20 & \textbf{6,34 / 9/20} & 7,74 / 9/20 \\
+B & 15 & 21,52 & \textbf{5,31 / 2/15} & 5,94 / 3/15 & 6,01 / 3/15 \\
+X & 15 & 17,12 & 5,92 / 0/15 & \textbf{5,57 / 2/15} & 8,03 / 2/15 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Densidade e desempenho}
+
+A Tabela~\ref{tab:resultado_densidade} apresenta o \textit{gap} médio por
+quartil de densidade de $G_{OA}$. H1 obteve o menor \textit{gap} médio nos
+três primeiros quartis; TS teve o menor \textit{gap} médio no quartil mais
+denso. A estratificação é exploratória e não controla o conjunto de origem ou
+o porte da instância.
+
+\begin{table*}[htbp]
+\centering
+\caption{Gap médio (\%) por quartil da densidade de $G_{OA}$; menor é melhor. Q1 é o grupo mais esparso e Q4 o mais denso.}
+\label{tab:resultado_densidade}
+\small
+\begin{tabular}{lrrrrrrr}
+\hline
+\textbf{Quartil} & \textbf{n} & \textbf{B0} & \textbf{TS} & \textbf{H1} &
+\textbf{H2 (Leiden)} & \textbf{H3} & \textbf{H4 (Leiden)} \\
+\hline
+Q1 (esparso) & 13 & 20,22 & 7,02 & \textbf{5,95} & 22,29 & 16,55 & 7,16 \\
+Q2 & 12 & 26,39 & 5,75 & \textbf{2,96} & 25,82 & 8,12 & 4,71 \\
+Q3 & 12 & 29,83 & 13,86 & \textbf{9,36} & 15,06 & 16,29 & 12,07 \\
+Q4 (denso) & 13 & 13,73 & \textbf{4,54} & 5,71 & 6,42 & 5,78 & 5,46 \\
+\hline
+\end{tabular}
+\end{table*}
+
+O padrão sugere, como hipótese a validar, H1 nas instâncias esparsas e de
+densidade intermediária e TS nas mais densas. Q4 inclui A-0020, uma instância
+muito pequena com densidade $0{,}96$. Ao removê-la e recalcular os quartis,
+TS continua com o menor \textit{gap} médio em Q4 ($4{,}92\%$), seguida de H4
+($5{,}92\%$) e H1 ($6{,}19\%$). Essa liderança é descritiva, não um
+classificador validado nem evidência de superioridade estatística.
+
+As variantes de comunidade em $G_O$ também mostram associação entre maior
+densidade e menor \textit{gap}: a correlação de Spearman entre densidade de
+$G_{OA}$ e \textit{gap}, na análise de sensibilidade sem A-0020, foi
+$\rho=-0{,}44$ para H2 (Leiden), $-0{,}73$ para H2-Louvain e $-0{,}79$ para
+H2-Infomap. Essa associação é exploratória e pode refletir também o porte e a
+composição dos conjuntos; não deve ser interpretada como causalidade. Já para
+H1 e H4 não se observou uma tendência monotônica consistente com a densidade.
+
+\subsection{Outras características estruturais}
+
+Para ampliar a leitura além da densidade de $G_{OA}$, a
+Tabela~\ref{tab:melhor_metodo_caracteristicas} apresenta o método com menor
+\textit{gap} médio em cada quartil de sete descritores estruturais. Os quartis
+contêm 12 ou 13 instâncias e os empates são mantidos. H1 lidera em vários
+grupos de densidade, componente gigante, agrupamento e fração de isolados;
+TS aparece como melhor em outros grupos, enquanto H4 empata em alguns
+quartis da densidade de $G_O$ e da modularidade. A alternância dos vencedores
+não sustenta uma regra única de seleção por característica. Essas comparações
+são descritivas, sem controle por porte ou conjunto e sem evidência causal.
+PageRank global da rede não foi usado para estratificar as instâncias; sua
+avaliação está restrita à ablação da regra H3 apresentada a seguir.
+
+\begin{table*}[htbp]
+\centering
+\caption{Método(s) com menor gap médio por quartil das características estruturais. O valor entre parênteses é o gap médio (\%); Q1 contém os menores valores da característica e Q4 os maiores.}
+\label{tab:melhor_metodo_caracteristicas}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Característica} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} \\
+\hline
+Densidade de $G_{OA}$ & H1 (5,95) & H1 (2,96) & H1 (9,36) & TS (4,54) \\
+Densidade de $G_A$ & H1 (5,27) & H1 (6,51) & H1 (9,44) & TS (2,67) \\
+Densidade de $G_O$ & H1/H4/H4-Infomap (2,40) & TS (6,21) & TS (4,62) & H4 (6,44) \\
+Fração de isolados em $G_A$ & H1 (9,52) & TS (3,52) & H1 (6,10) & H1 (3,27) \\
+Maior componente de $G_A$ & H1 (2,86) & H1 (10,44) & TS (3,19) & H1 (5,95) \\
+Agrupamento de $G_A$ & H1 (8,92) & TS (5,63) & H1 (5,81) & H1 (2,95) \\
+Modularidade de $G_A$ & H1/H4/H4-Infomap (1,68) & TS (5,50) & TS (5,07) & H1 (9,42) \\
+\hline
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Efeito das medidas de rede na H3}
+
+A Tabela~\ref{tab:ablation_h3} resume a ablação oficial da H3. A força local
+ponderada, critério original, teve o menor \textit{gap} médio entre as seis
+regras. A priorização por PageRank e pela força global manteve oito BKS
+atingidas, mas não melhorou significativamente o \textit{gap} em relação à
+força local após a correção de Holm ($p=0{,}708$ para ambas). PageRank venceu
+em 21 instâncias, empatou em nove e perdeu em 20; a força global venceu em
+23, empatou em oito e perdeu em 19.
+
+\begin{table*}[htbp]
+\centering
+\caption{Ablação da H3 nas 50 instâncias oficiais. Vit.--Emp.--Der. compara cada regra com a força local ponderada; os valores-p de Holm referem-se ao teste pareado dos gaps.}
+\label{tab:ablation_h3}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Prioridade} & \textbf{Gap médio (\%)} & \textbf{Gap mediano (\%)} &
+\textbf{BKS} & \textbf{Vit.--Emp.--Der.} & \textbf{$p$ de Holm} \\
+\hline
+Força local ponderada & \textbf{11,67} & \textbf{8,44} & 8/50 & -- & -- \\
+Força global & 13,57 & 8,92 & 8/50 & 23--8--19 & 0,708 \\
+PageRank & 14,33 & 9,23 & 8/50 & 21--9--20 & 0,708 \\
+Grau local & 32,39 & 31,71 & 6/50 & 5--6--39 & $6{,}20\times10^{-7}$ \\
+Grau global & 32,91 & 31,83 & 5/50 & 5--5--40 & $3{,}20\times10^{-7}$ \\
+\textit{k}-core & 36,30 & 35,52 & 6/50 & 3--5--42 & $1{,}36\times10^{-7}$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+A variante PageRank de fato selecionou corredores com PageRank elevado: em
+média, os corredores escolhidos estavam no percentil $94{,}5$ da distribuição
+e $83{,}7\%$ deles pertenciam ao décimo superior. Mesmo assim, o \textit{gap}
+médio foi maior que o da força local. Portanto, selecionar corredores
+importantes segundo PageRank não basta para melhorar o objetivo logístico.
+Na análise por densidade, PageRank teve \textit{gap} médio menor que a força
+local nos quartis Q1 e Q2, mas maior em Q3 e Q4; esse padrão não sustenta uma
+vantagem geral. A Tabela~\ref{tab:pagerank_densidade} mostra essa mudança de
+ordem usando quartis recalculados sem a instância A-0020.
+
+\begin{table}[htbp]
+\centering
+\caption{Gap médio (\%) das duas regras principais da H3 por densidade de $G_{OA}$, excluindo A-0020 antes de recalcular os quartis.}
+\label{tab:pagerank_densidade}
+\small
+\begin{tabular}{lrrr}
+\hline
+\textbf{Quartil} & \textbf{n} & \textbf{Força local} & \textbf{PageRank} \\
+\hline
+Q1 (esparso) & 13 & 16,55 & \textbf{13,73} \\
+Q2 & 12 & 8,12 & \textbf{6,83} \\
+Q3 & 12 & \textbf{16,29} & 24,31 \\
+Q4 (denso) & 12 & \textbf{6,27} & 13,69 \\
+\hline
+\end{tabular}
+\end{table}
+
+Grau local, grau global e \textit{k-core} tiveram desempenho
+significativamente inferior à força local após a correção de Holm. Isso
+indica que centralidade topológica sem a mesma correspondência com demanda e
+oferta pode priorizar corredores pouco úteis para a função objetivo. Os dados
+disponíveis permitem avaliar a prioridade PageRank da H3 e o perfil PageRank
+dos corredores escolhidos, mas não classificar as instâncias pelo PageRank
+global de suas redes: esses resumos por instância não estão no CSV de métricas
+usado nesta análise.
+
+\subsection{Busca com roteamento explícito no OBP de backlog completo}
+
+Como experimento separado do desafio SBPO, foram avaliadas cinco instâncias
+pequenas do benchmark público da Zalando Team BART, associado ao trabalho
+\textit{Joint Order Selection, Allocation, Batching and Picking for Large
+Scale Warehouses}. O benchmark inclui zonas, coordenadas de corredores e
+posições, limites por lote e custo de percurso.
+Todos os pedidos foram atribuídos uma única vez; o custo soma os percursos
+fechados das \textit{picklists}, calculados pelo modelo de distância do
+benchmark. DGA e RDGA foram adaptados para que a meta mínima de itens fosse a
+demanda total, e comparados com TS e GA sob o mesmo decodificador. As variantes
+TS-network e GA-network usam afinidade Adamic--Adar entre pedidos que
+compartilham artigos na geração de movimentos. A tabela reporta a média das
+instâncias e sementes executadas; menor distância é melhor.
+
+\begin{table}[htbp]
+\centering
+\caption{Distância total média no OBP com backlog completo, em cinco instâncias pequenas da Zalando. Não há BKS publicada para esta variante.}
+\label{tab:obp_classico_zalando}
+\small
+\begin{tabular}{lrrr}
+\hline
+\textbf{Método} & \textbf{Distância média} & \textbf{Melhora vs. DGA (\%)} & \textbf{Tempo médio (s)} \\
+\hline
+DGA-full & 42\,284,4 & 0,00 & 2,96 \\
+RDGA-full & 52\,335,9 & -23,79 & 0,02 \\
+TS & 42\,021,0 & 0,62 & 2,22 \\
+TS-network & \textbf{41\,905,2} & \textbf{0,90} & 2,24 \\
+GA & 42\,150,2 & 0,32 & 2,01 \\
+GA-network & 42\,168,6 & 0,27 & 1,99 \\
+\hline
+\end{tabular}
+\end{table}
+
+Na comparação pareada das cinco sementes por instância, TS-network teve
+menor distância em 16 de 25 execuções e menor média em quatro das cinco
+instâncias; sua melhora agregada sobre TS foi de aproximadamente $0{,}28\%$.
+O efeito da orientação de rede no GA não foi consistente: GA-network venceu
+11, perdeu 12 e empatou em duas execuções, com distância média ligeiramente
+maior que GA (cerca de $0{,}04\%$). Esses resultados não demonstram uma
+vantagem geral da Ciência de Redes no algoritmo genético.
+
+\begin{table*}[htbp]
+\centering
+\caption{Descritores da rede de pedidos e melhora média das variantes orientadas por rede sobre a busca correspondente, por instância (cinco sementes). Valores positivos significam menor distância com orientação de rede.}
+\label{tab:obp_classico_rede_instancia}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Instância} & \textbf{Densidade (\%)} & \textbf{Isolados (\%)} &
+\textbf{CV PageRank} & \textbf{Ganho TS (\%)} & \textbf{Ganho GA (\%)} \\
+\hline
+small-0 & 0,202 & 37,0 & 0,694 & 0,351 & 0,199 \\
+small-1 & 0,184 & 38,4 & 0,688 & 0,349 & -0,137 \\
+small-2 & 0,187 & 40,0 & 0,705 & -0,010 & -0,176 \\
+small-3 & 0,196 & 42,2 & 0,741 & 0,440 & -0,045 \\
+small-4 & 0,190 & 41,2 & 0,750 & 0,239 & -0,072 \\
+\hline
+\end{tabular}
+\end{table*}
+
+As cinco redes de pedidos eram todas muito esparsas: densidade entre
+$0{,}184\%$ e $0{,}202\%$, com entre $37\%$ e $42\%$ de nós isolados. A
+variação pequena no número de instâncias e no coeficiente de variação de
+PageRank ($0{,}688$--$0{,}750$) não permite diagnosticar desempenho em redes
+densas nem validar um roteador por centralidade. Como são cinco instâncias
+geradas, sem BKS, essa análise é um piloto exploratório; as sementes repetidas
+não substituem instâncias independentes. O CV de PageRank é o desvio-padrão
+da centralidade dividido por sua média entre os nós do grafo de pedidos.
+
+\subsection{Experimento controlado em redes sintéticas}
+
+Para observar perfis estruturais ausentes no pequeno conjunto Zalando,
+foram geradas 15 instâncias sintéticas de 100 pedidos: cinco sem artigos
+compartilhados (esparsas), cinco com artigos comuns entre quase todos os
+pedidos (densas) e cinco formadas por cinco estrelas desconexas, com
+concentração de PageRank nos hubs. Cada instância foi executada com cinco
+sementes pareadas para TS, TS-network, GA e GA-network. Todas as soluções
+atribuíram os 100 pedidos e respeitaram os limites do decodificador. O custo
+é distância total; valores menores são melhores. DGA-full e RDGA-full são
+referências do benchmark, sem BKS para esta variante.
+
+\begin{table*}[htbp]
+\centering
+\caption{Resultados médios no experimento sintético controlado. As distâncias de TS/GA e variantes são médias de cinco instâncias por cinco sementes; DGA-full e RDGA-full são médias sobre as cinco instâncias.}
+\label{tab:obp_sintetico_perfis}
+\scriptsize
+\begin{tabular}{lrrrrrrrrr}
+\hline
+\textbf{Perfil} & \textbf{Densidade} & \textbf{Isolados} &
+\textbf{CV PageRank} & \textbf{DGA-full} & \textbf{RDGA-full} &
+\textbf{TS} & \textbf{TS-network} & \textbf{GA} & \textbf{GA-network} \\
+\hline
+Esparso & 0,000 & 100\% & 0,000 & 13\,474,0 & 16\,604,5 & 13\,120,2 & 13\,120,2 & 13\,282,0 & 13\,282,0 \\
+Denso & 85,531 & 0\% & 0,031 & 8\,182,4 & 9\,885,1 & 8\,114,5 & \textbf{8\,069,1} & 8\,147,6 & \textbf{8\,139,2} \\
+Hubs & 1,919 & 0\% & 1,897 & 15\,383,2 & 18\,753,8 & \textbf{15\,117,0} & 15\,189,9 & \textbf{15\,197,8} & 15\,223,8 \\
+\hline
+\end{tabular}
+\end{table*}
+
+No perfil esparso, a rede não contém arestas e as duas variantes orientadas
+por rede empataram com suas versões não orientadas em todas as 25 comparações
+pareadas. Isso é coerente com a ausência de vizinhos para guiar as trocas.
+No perfil denso, TS-network reduziu a distância média em $0{,}55\%$ contra
+TS (9 vitórias, 11 empates e 5 derrotas pareadas); GA-network reduziu-a em
+$0{,}09\%$ (8 vitórias, 12 empates e 5 derrotas). No perfil com hubs, a
+orientação de rede aumentou a distância média: $0{,}50\%$ para TS (8
+vitórias e 17 derrotas) e $0{,}19\%$ para GA (10 vitórias, um empate e 14
+derrotas). As diferenças por instância não foram uniformes, e não se aplicou
+teste inferencial: as 25 sementes são aninhadas em apenas cinco instâncias
+sintéticas por perfil, não 25 instâncias independentes.
+
+Esse ensaio mostra que a orientação por afinidade pode ser neutra quando não
+há arestas, promissora no perfil denso gerado e desfavorável no perfil
+hub-and-spoke testado. Não estabelece que densidade ou PageRank, isoladamente,
+causem esses efeitos: os perfis sintéticos também diferem em outras
+propriedades e não representam a distribuição de instâncias reais. Portanto,
+as tabelas real e sintética não são agregadas, e os resultados ainda não
+justificam um classificador de algoritmos por densidade ou PageRank.
+
+\subsection{Limites da evidência}
+
+Os resultados comparados à BKS descrevem a seleção de uma única onda. TS foi
+executada e validada nas 50 instâncias oficiais, permitindo sua comparação
+pareada com os outros métodos. A execução sequencial do backlog também foi
+realizada nas instâncias oficiais, mas deve ser interpretada como experimento
+complementar: o desafio define uma onda, não a partição de todo o backlog, e
+não fornece distâncias de percurso. Além disso, apenas cinco instâncias
+permitem atender todo o backlog sob os limites agregados de estoque e $UB$;
+44 têm déficit global de estoque por item e uma contém um pedido acima de
+$UB$. Assim, cobertura parcial nos casos inviáveis não mede a capacidade de
+resolver uma instância factível, e os resultados não avaliam a minimização
+do custo total de percurso do OBP clássico. O experimento Zalando apresentado
+acima avalia esse custo em uma formulação de backlog completo com coordenadas,
+mas está limitado a cinco instâncias pequenas, sem BKS; não sustenta
+generalização para outras estruturas de rede. O experimento sintético
+controlado amplia a variação estrutural, mas permanece uma análise de
+sensibilidade exploratória, não evidência de desempenho em dados reais.

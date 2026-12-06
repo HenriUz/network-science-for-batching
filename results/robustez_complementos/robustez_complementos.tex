@@ -1,0 +1,101 @@
+% Pacotes necessários no preâmbulo: \usepackage{algorithm}
+% e \usepackage{algpseudocode}.
+% Pseudocódigo de ataque derivado de:
+% src/notebooks/robustez_da_rede.ipynb:remove_nodes_by_strength e compute_robustness_metrics.
+\begin{algorithm}
+\caption{Remoção direcionada por força ponderada}
+\begin{algorithmic}[1]
+\Require Grafo original $G=(V,E)$, pesos $p_{ij}$, frações $F$
+\State $N \gets |V|$; calcule $s_i \gets \sum_j p_{ij}$ para todo $i\in V$
+\State $w_0 \gets \sum_{\{i,j\}\in E}p_{ij}$
+\State $L \gets$ ordenação estável de $V$ por $s_i$ decrescente
+\Comment{empate: menor índice do pedido primeiro}
+\ForAll{$f\in F$}
+\State $n_f \gets \max(0,\operatorname{int}(\operatorname{round}_{Python}(Nf)))$
+\Comment{arredondamento ao inteiro mais próximo; empate em .5 para par}
+\State $G_f \gets$ cópia de $G$
+\State Remova de $G_f$ os primeiros $n_f$ vértices de $L$, em lote
+\State $S(f)\gets |GCC(G_f)|/N$; $W(f)\gets \sum_{e\in E(G_f)}p_e/w_0$
+\State $K(f)\gets$ número de componentes de $G_f$, incluindo vértices isolados
+\Comment{para grafo vazio, $S(f)=W(f)=K(f)=0$}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+% A sequência aleatória de cada seed é uma permutação prefixada.
+% Seeds fixas: 2025--2054; gerador numpy.random.default_rng.
+\begin{algorithm}
+\caption{Referência de remoção aleatória}
+\begin{algorithmic}[1]
+\Require Grafo original $G=(V,E)$, frações $F$, seeds $R=\{2025,\ldots,2054\}$
+\State $N\gets |V|$; $w_0 \gets \sum_{\{i,j\}\in E}p_{ij}$
+\ForAll{$r\in R$}
+\State Gere $\pi_r$, permutação uniforme de $V$, com a seed $r$
+\State Use a mesma permutação para formar prefixos aninhados nas frações
+\ForAll{$f\in F$}
+\State $n_f \gets \max(0,\operatorname{int}(\operatorname{round}_{Python}(|V|f)))$
+\State $G_{r,f} \gets$ cópia de $G$; remova os primeiros $n_f$ vértices de $\pi_r$
+\State $S_r(f)\gets |GCC(G_{r,f})|/|V|$; $W_r(f)\gets \sum_{e\in E(G_{r,f})}p_e/w_0$
+\State $K_r(f)\gets$ número de componentes, incluindo vértices isolados
+\EndFor
+\EndFor
+\State Para cada instância e $f$, reporte média e desvio padrão entre as 30 seeds
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[t]
+\centering
+\caption{Momentos da distribuição de graus e limiares de percolação}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\hline
+Instância & $\langle k\rangle$ & $\langle k^2\rangle$ & $\kappa$ & $f_c$ & $f_c^{ER}$ \\
+\hline
+instance\_0001 & 16{,}754 & 344{,}623 & 20{,}569 & 0{,}94890 & 0{,}94031 \\
+instance\_0002 & 0{,}857 & 1{,}714 & 2{,}000 & \text{sem componente gigante} & -0{,}16667 \\
+instance\_0003 & 28{,}634 & 985{,}512 & 34{,}417 & 0{,}97008 & 0{,}96508 \\
+instance\_0004 & 7{,}000 & 59{,}125 & 8{,}446 & 0{,}86571 & 0{,}85714 \\
+instance\_0005 & 959{,}987 & 1107318{,}702 & 1153{,}473 & 0{,}99913 & 0{,}99896 \\
+instance\_0006 & 1037{,}501 & 2144175{,}249 & 2066{,}673 & 0{,}99952 & 0{,}99904 \\
+instance\_0007 & 774{,}800 & 1077705{,}972 & 1390{,}948 & 0{,}99928 & 0{,}99871 \\
+instance\_0008 & 823{,}168 & 801188{,}526 & 973{,}299 & 0{,}99897 & 0{,}99879 \\
+instance\_0009 & 12{,}800 & 218{,}800 & 17{,}094 & 0{,}93786 & 0{,}92188 \\
+instance\_0010 & 253{,}151 & 105964{,}931 & 418{,}584 & 0{,}99761 & 0{,}99605 \\
+instance\_0011 & 194{,}134 & 55725{,}883 & 287{,}048 & 0{,}99650 & 0{,}99485 \\
+instance\_0012 & 27{,}008 & 1012{,}812 & 37{,}501 & 0{,}97260 & 0{,}96297 \\
+instance\_0013 & 246{,}959 & 161102{,}061 & 652{,}343 & 0{,}99846 & 0{,}99595 \\
+instance\_0014 & 383{,}165 & 365058{,}537 & 952{,}745 & 0{,}99895 & 0{,}99739 \\
+instance\_0015 & 263{,}940 & 160078{,}005 & 606{,}493 & 0{,}99835 & 0{,}99621 \\
+instance\_0016 & 140{,}170 & 37075{,}211 & 264{,}502 & 0{,}99620 & 0{,}99287 \\
+instance\_0017 & 49{,}664 & 4608{,}158 & 92{,}786 & 0{,}98911 & 0{,}97986 \\
+instance\_0018 & 198{,}761 & 83913{,}239 & 422{,}181 & 0{,}99763 & 0{,}99497 \\
+instance\_0019 & 303{,}781 & 162623{,}266 & 535{,}330 & 0{,}99813 & 0{,}99671 \\
+instance\_0020 & 4{,}000 & 16{,}000 & 4{,}000 & 0{,}66667 & 0{,}75000 \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Ataque direcionado e remoção aleatória entre instâncias}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rrrrr}
+\hline
+$f$ & $S(f)$ ataque & $S(f)$ aleatório & $W(f)$ ataque & $W(f)$ aleatório \\
+ & \multicolumn{4}{c}{Média (mediana; desvio padrão)} \\
+\hline
+5\% & 0{,}919 (0{,}950; 0{,}118) & 0{,}920 (0{,}949; 0{,}117) & 0{,}807 (0{,}804; 0{,}077) & 0{,}912 (0{,}903; 0{,}031) \\
+10\% & 0{,}867 (0{,}900; 0{,}141) & 0{,}871 (0{,}900; 0{,}126) & 0{,}645 (0{,}658; 0{,}129) & 0{,}810 (0{,}810; 0{,}059) \\
+15\% & 0{,}815 (0{,}850; 0{,}126) & 0{,}818 (0{,}849; 0{,}111) & 0{,}536 (0{,}554; 0{,}079) & 0{,}716 (0{,}722; 0{,}033) \\
+20\% & 0{,}767 (0{,}800; 0{,}114) & 0{,}772 (0{,}798; 0{,}099) & 0{,}454 (0{,}461; 0{,}071) & 0{,}639 (0{,}640; 0{,}009) \\
+25\% & 0{,}706 (0{,}750; 0{,}140) & 0{,}723 (0{,}749; 0{,}103) & 0{,}375 (0{,}379; 0{,}107) & 0{,}557 (0{,}562; 0{,}034) \\
+30\% & 0{,}646 (0{,}699; 0{,}134) & 0{,}666 (0{,}696; 0{,}092) & 0{,}300 (0{,}309; 0{,}083) & 0{,}474 (0{,}489; 0{,}044) \\
+\hline
+\end{tabular}%
+}
+\vspace{1mm}
+\parbox{\columnwidth}{\footnotesize As faixas de variabilidade são desvios padrão entre instâncias. Para remoção aleatória, cada valor por instância é a média de 30 seeds fixas (2025--2054); o desvio padrão por seed está nos CSVs.}
+\end{table}
+
+\paragraph{Resultados.} Na remoção de 30\% dos pedidos, a média entre instâncias de $S(f)$ foi 0{,}646 (ataque) e 0{,}666 (aleatória); para $W(f)$, foi 0{,}300 (ataque) e 0{,}474 (aleatória). As estatísticas aleatórias são médias por instância sobre 30 seeds.

@@ -1,0 +1,7 @@
+dataset,instancia,metodo,status,motivo,pedidos_total,pedidos_atendidos,cobertura_pct,ondas,unidades_atendidas,corredores_visitados,unidades_por_corredor,tempo_s
+X,0001,B0,incompleto,estoque_insuficiente,1949,1895,97.23,5,7040,337,20.8902,2.28
+X,0001,TS,incompleto,estoque_insuficiente,1949,1895,97.23,17,7037,364,19.3324,27.61
+X,0001,H1,incompleto,estoque_insuficiente,1949,1895,97.23,10,7032,388,18.1237,8.21
+X,0002,B0,incompleto,estoque_insuficiente,2942,2913,99.01,21,3895,161,24.1925,5.95
+X,0002,TS,incompleto,estoque_insuficiente,2942,2913,99.01,48,3895,162,24.0432,52.29
+X,0002,H1,incompleto,estoque_insuficiente,2942,2913,99.01,66,3895,167,23.3234,77.73

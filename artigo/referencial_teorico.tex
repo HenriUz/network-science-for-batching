@@ -1,0 +1,47 @@
+\section{Referencial Teórico}
+\label{referencial}
+
+O Problema de Agrupamento de Pedidos (\textit{Order Batching Problem}, OBP)
+consiste em formar lotes de pedidos sujeitos a restrições operacionais,
+geralmente com o objetivo de reduzir o esforço de coleta. O problema é
+computacionalmente difícil \citep{gademann2005}, e revisões sistemáticas
+organizam suas formulações e métodos de solução, que incluem procedimentos
+construtivos, heurísticas e meta-heurísticas \citep{henn2012,cergibozan2019,boz2022}.
+O desempenho depende da formulação adotada: capacidade, roteamento e política
+de estoque determinam quais soluções são comparáveis.
+
+Uma linha relacionada ao OBP explora padrões de demanda e similaridade entre
+pedidos. Abordagens baseadas em associação entre itens mostram como
+informações de coocorrência podem apoiar o agrupamento \citep{chen2005}.
+Características de armazenagem também afetam o desempenho de ondas de coleta
+\citep{rasmi2022}. Neste trabalho, essas relações são representadas
+explicitamente por uma rede bipartida entre pedidos e corredores, da qual se
+derivam projeções pedido--pedido e corredor--corredor.
+
+Na análise de redes, grau, força, PageRank, coeficiente de agrupamento e
+detecção de comunidades descrevem aspectos diferentes da estrutura
+\citep{newman2018}. Uma medida elevada não implica, por si só, uma onda
+operacionalmente melhor: um corredor central pode estar ligado a muitos
+outros sem fornecer os itens mais úteis para a demanda selecionada. Por essa
+razão, este estudo avalia cada critério também pela viabilidade e pelo
+\textit{gap} da solução resultante.
+
+A literatura de OBP reúne diversos métodos, mas os resultados só podem ser
+comparados quando as instâncias, as restrições e a função objetivo são
+compatíveis. A contribuição empírica aqui é mais delimitada: comparar os
+métodos do projeto na formulação de onda única do desafio, estratificar os
+resultados por densidade do grafo pedido--corredor e testar, em uma ablação
+pareada, diferentes critérios de prioridade na H3. Portanto, os resultados
+não são apresentados como uma comparação universal entre algoritmos de OBP.
+Como experimento complementar e separado, cinco instâncias pequenas do
+benchmark público da Zalando Team BART são usadas para avaliar atribuição do
+backlog completo com custo de percurso. Essa extensão permite uma primeira
+comparação de Busca Tabu e algoritmo genético com e sem orientação por rede,
+mas não substitui benchmarks independentes nem estabelece uma regra universal
+de seleção de heurísticas.
+
+Como referência de processo analítico, adota-se a integração entre
+preparação de dados e análise de redes descrita pelo CRISP-NET
+\citep{acunacid2025}. A construção dos grafos, o cálculo das métricas e a
+avaliação das soluções são tratados como etapas interdependentes e
+reprodutíveis do experimento.

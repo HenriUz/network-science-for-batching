@@ -1,0 +1,127 @@
+\section{Desenvolvimento}
+\label{desenvolvimento}
+
+\subsection{Formulação da onda}
+
+Sejam $\mathcal{O}$ o conjunto de pedidos, $\mathcal{I}$ o conjunto de itens
+e $\mathcal{A}$ o conjunto de corredores. Denote por $q_{oi}$ a quantidade do
+item $i$ demandada pelo pedido $o$, por $s_{ai}$ a quantidade disponível do
+item $i$ no corredor $a$, e por $O'\subseteq\mathcal{O}$ e
+$A'\subseteq\mathcal{A}$ os pedidos e corredores selecionados para uma onda.
+O objetivo avaliado no desafio é maximizar:
+\begin{equation}
+\label{eq:objetivo_onda}
+\max \quad
+R(O',A') =
+\frac{\displaystyle\sum_{o\in O'}\sum_{i\in\mathcal{I}}q_{oi}}
+{|A'|}.
+\end{equation}
+A solução deve respeitar os limites de carga da onda:
+\begin{equation}
+\label{eq:limites_onda}
+LB \leq
+\sum_{o\in O'}\sum_{i\in\mathcal{I}}q_{oi}
+\leq UB,
+\end{equation}
+e a cobertura de estoque:
+\begin{equation}
+\label{eq:estoque_onda}
+\sum_{o\in O'}q_{oi}
+\leq
+\sum_{a\in A'}s_{ai},
+\qquad \forall i\in\mathcal{I}.
+\end{equation}
+O \textit{gap} em relação à BKS é calculado por
+$100(\mathrm{BKS}-R)/\mathrm{BKS}$; valores menores indicam soluções melhores.
+
+\subsection{Representação em redes}
+
+O grafo bipartido ponderado pedido--corredor é denotado por
+$G_{OA}=(\mathcal{O},\mathcal{A},E_{OA})$. O peso de uma ligação representa a
+quantidade potencialmente compartilhada entre um pedido e um corredor:
+\begin{equation}
+\label{eq:peso_oa}
+w_{oa}=\sum_{i\in\mathcal{I}}\min(q_{oi},s_{ai}).
+\end{equation}
+Existe uma aresta entre $o$ e $a$ quando $w_{oa}>0$. A projeção
+pedido--pedido $G_O$ conecta pedidos com corredores em comum e usa afinidade
+Adamic--Adar, seguida de uma esparsificação pelos $k=10$ vizinhos mais
+próximos. A projeção corredor--corredor $G_A$ conecta corredores associados
+aos mesmos pedidos e é usada nas heurísticas de crescimento e de comunidade.
+
+\subsection{Métodos comparados}
+
+O método B0 é a referência sem uso explícito das projeções de rede: ele
+cresce o conjunto de corredores priorizando a oferta total. As heurísticas
+H1--H4 usam a mesma rotina de seleção de pedidos e o mesmo decodificador de
+corredores, mas diferem na construção do conjunto candidato:
+\begin{itemize}
+    \item H1 remove iterativamente corredores de menor contribuição para a
+    demanda corrente, registrando a melhor razão encontrada. É um
+    descascamento inspirado na adaptação de Charikar ao grafo
+    pedido--corredor.
+    \item H2 detecta comunidades em $G_O$ e avalia ondas associadas aos grupos
+    de pedidos. Foram executadas variantes com Leiden, Louvain e Infomap.
+    \item H3 cresce o conjunto de corredores segundo a força local ponderada
+    em $G_A$. Uma ablação substitui esse critério por grau local, força global,
+    grau global, PageRank ou \textit{k-core}.
+    \item H4 detecta comunidades em $G_A$ e aplica descascamento aos grupos
+    resultantes, também com variantes Leiden, Louvain e Infomap.
+\end{itemize}
+
+O código inclui ainda uma Busca Tabu (TS), iniciada por B0, cuja vizinhança
+adiciona, remove ou troca corredores e cuja lista tabu impede reversões
+recentes. A avaliação oficial executou TS nas 50 instâncias com parâmetros
+fixos, conservando a melhor solução incumbente. TS é uma busca sem informação
+de rede e funciona como baseline de busca local, não como heurística de
+Ciência de Redes.
+
+\subsection{Onda única e simulação sequencial do backlog}
+
+Na comparação principal, cada método devolve uma única onda por instância,
+que é confrontada com a BKS do desafio. Isso não avalia a atribuição de todo o
+\textit{backlog} a vários lotes. O executor complementar aplica B0, TS e H1
+sucessivamente, remove os pedidos atendidos e desconta o estoque utilizado.
+A execução mede a cobertura, o número de ondas e as visitas agregadas a
+corredores. Ela é uma heurística sequencial para o backlog, não uma otimização
+global do OBP clássico: o desafio oficial define apenas uma onda e os dados
+não incluem distâncias entre corredores. A auditoria de viabilidade indica
+que somente cinco das 50 instâncias permitem cobrir todo o backlog sob os
+limites de estoque e $UB$, restringindo a comparação de completude a esses
+casos.
+
+\subsection{Experimento complementar com custo de percurso}
+
+Para avaliar uma formulação com atribuição do backlog completo e roteamento,
+foi usada a instância pública da Zalando Team BART, que contém zonas,
+coordenadas de corredor e posição, capacidade máxima de pedidos por lote e
+volume máximo por \textit{picklist}. Neste experimento, todos os pedidos são
+atribuídos exatamente uma vez; o custo é a soma dos percursos que partem da
+esteira, visitam os itens da \textit{picklist} e retornam à esteira, segundo
+a métrica de distância do benchmark.
+
+Como referências foram executadas DGA e RDGA do repositório público, com a
+meta de itens ajustada à demanda total para impedir a seleção parcial de
+pedidos. A TS usa uma permutação de pedidos como estado e explora trocas entre
+lotes. O GA usa permutações com cruzamento de ordem e mutações por troca; ambos
+decodificam a ordem com a mesma alocação de estoque e formação de
+\textit{picklists}. As versões orientadas por rede substituem a troca aleatória
+por uma troca guiada pela afinidade entre pedidos que compartilham artigos,
+ponderada pela raridade do artigo. A avaliação é exploratória, pois cobre
+somente as cinco instâncias pequenas e geradas disponíveis nesta execução e
+não há BKS para a variante de backlog completo.
+
+\subsection{Perfis sintéticos controlados}
+
+Para complementar as redes esparsas do benchmark real, foi criado um gerador
+com três perfis de grafo de pedidos, cada um com cinco instâncias de 100
+pedidos. No perfil esparso, cada pedido tem artigos exclusivos; no perfil
+denso, cada pedido escolhe quatro artigos de um núcleo compartilhado de 12;
+no perfil hub, cada um dos cinco pedidos centrais compartilha artigos
+distintos com cada pedido-folha do seu grupo. Todos os artigos demandados têm
+estoque unitário suficiente e volume 10; o decodificador mantém o limite de dez
+pedidos por lote e 100 unidades de volume por \textit{picklist}. Cada perfil
+foi executado com cinco sementes pareadas para TS/TS-network e GA/GA-network,
+usando o mesmo custo de percurso do experimento Zalando. O gerador e os
+resultados são complementares e sintéticos, não alteram a formulação nem a
+metodologia do desafio SBPO.

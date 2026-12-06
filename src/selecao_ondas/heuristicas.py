@@ -1,6 +1,7 @@
 """Heurísticas construtivas para o modelo monoobjetivo (razão unidades/corredores).
 
     B0  Crescimento por oferta      (sem rede: abre corredores em ordem de oferta total)
+    TS  Busca tabu                  (baseline de busca local sem informação de rede)
     H1  Descascamento de corredores (Charikar adaptado ao grafo pedido--corredor G_OA)
     H2  Comunidades de pedidos      (Leiden, Louvain ou Infomap em G_O + reparo)
     H3  Crescimento guiado por G_A  (abre o corredor mais conectado ao conjunto atual)
@@ -97,8 +98,11 @@ class Nucleo:
         escolhidos = []
         while R.any():
             dados = np.minimum(S.data, R[S.indices])
-            ganho = np.add.reduceat(dados, S.indptr[:-1]) if len(dados) else np.zeros(S.shape[0])
-            ganho[np.diff(S.indptr) == 0] = 0
+            ganho = np.bincount(
+                np.repeat(np.arange(S.shape[0]), np.diff(S.indptr)),
+                weights=dados,
+                minlength=S.shape[0],
+            )
             ganho[aberto] = -1
             j = int(np.argmax(ganho))
             if ganho[j] <= 0:
@@ -281,6 +285,105 @@ def descascamento(n: Nucleo, inicio=None, metodo: str = "H1", frac: float = 0.05
     return melhor
 
 
+# ================================================================ TS
+def busca_tabu(
+    n: Nucleo,
+    max_iter: int = 20,
+    tabu_tenure: int = 7,
+    candidatos: int = 6,
+    paciencia: int = 8,
+    semente: int = 0,
+) -> Solucao | None:
+    """Busca tabu sobre conjuntos de corredores, iniciada pela solução B0.
+
+    A vizinhança usa movimentos de adição, remoção e troca de um corredor.
+    A seleção de pedidos e o decodificador permanecem os mesmos das demais
+    heurísticas; a ordem dos corredores candidatos é embaralhada com semente fixa.
+    """
+    if max_iter < 1 or tabu_tenure < 1 or candidatos < 1 or paciencia < 1:
+        raise ValueError("parâmetros da busca tabu devem ser positivos")
+
+    t0 = time.time()
+    atual = crescimento_por_oferta(n)
+    if atual is None:
+        return None
+    melhor = atual
+    ordem = np.random.default_rng(semente).permutation(n.inst.n_corredores)
+    tabu_ate: dict[tuple[tuple[int, ...], tuple[int, ...]], int] = {}
+    sem_melhora = 0
+
+    for iteracao in range(max_iter):
+        atuais = set(atual.corredores)
+        if not atuais:
+            break
+
+        demanda = np.asarray(n.D[atual.pedidos].sum(axis=0)).ravel()
+        oferta_atual = n.S[atual.corredores].tocsr()
+        dados = np.minimum(oferta_atual.data, demanda[oferta_atual.indices])
+        contribuicoes = np.bincount(
+            np.repeat(np.arange(len(atual.corredores)), np.diff(oferta_atual.indptr)),
+            weights=dados,
+            minlength=len(atual.corredores),
+        )
+        fracos = np.asarray(atual.corredores)[
+            np.argsort(contribuicoes, kind="stable")[:candidatos]
+        ]
+        disponiveis = ordem[~np.isin(ordem, np.fromiter(atuais, dtype=int))]
+        adicionar = disponiveis[:candidatos]
+        movimentos = []
+
+        for corredor in fracos:
+            movimentos.append(atuais - {int(corredor)})
+        for corredor in adicionar:
+            movimentos.append(atuais | {int(corredor)})
+        if len(fracos):
+            retirar = int(fracos[0])
+            for corredor in adicionar:
+                movimentos.append((atuais - {retirar}) | {int(corredor)})
+
+        melhor_vizinho = None
+        melhor_movimento = None
+        vistos: set[frozenset[int]] = set()
+        for conjunto in movimentos:
+            chave_conjunto = frozenset(conjunto)
+            if not conjunto or chave_conjunto in vistos:
+                continue
+            vistos.add(chave_conjunto)
+            vizinho = n.fechar(sorted(conjunto), "TS", t0, rodadas=1)
+            if vizinho is None:
+                continue
+            novos = set(vizinho.corredores)
+            removidos = tuple(sorted(atuais - novos))
+            adicionados = tuple(sorted(novos - atuais))
+            if not removidos and not adicionados:
+                continue
+            inverso = (adicionados, removidos)
+            proibido = tabu_ate.get(inverso, -1) > iteracao
+            if proibido and vizinho.razao <= melhor.razao + 1e-12:
+                continue
+            if melhor_vizinho is None or vizinho.razao > melhor_vizinho.razao:
+                melhor_vizinho = vizinho
+                melhor_movimento = (removidos, adicionados)
+
+        if melhor_vizinho is None:
+            break
+
+        removidos, adicionados = melhor_movimento
+        tabu_ate[(adicionados, removidos)] = iteracao + tabu_tenure
+        atual = melhor_vizinho
+        if atual.razao > melhor.razao + 1e-12:
+            melhor = atual
+            sem_melhora = 0
+        else:
+            sem_melhora += 1
+        if sem_melhora >= paciencia:
+            break
+
+    melhor.metodo = "TS"
+    melhor.tempo = time.time() - t0
+    return melhor
+
+
 # ================================================================ H4
 def comunidades_corredores(n: Nucleo, G_A: sp.csr_matrix, resolucoes=(0.5, 1.0, 2.0, 4.0),
                            semente: int = 0, algoritmo: str = "leiden") -> Solucao | None:
@@ -376,6 +479,7 @@ def executar_todas(inst: Instancia, k: int = 10) -> list[Solucao]:
     saida = []
     for nome, f, extra in [
         ("B0", lambda: crescimento_por_oferta(n), 0.0),
+        ("TS", lambda: busca_tabu(n), 0.0),
         ("H1", lambda: descascamento(n), 0.0),
         ("H2", lambda: comunidades_pedidos(n, G_O), t_GO),
         ("H2-LOUVAIN", lambda: comunidades_pedidos(n, G_O, algoritmo="louvain"), t_GO),

@@ -1,0 +1,45 @@
+\section{Introdução}
+\label{introducao}
+
+A separação de pedidos em armazéns, conhecida como \textit{order picking}, é
+uma das atividades mais intensivas em mão de obra e de maior impacto nos
+custos operacionais. Revisões da área estimam que a coleta pode representar
+parte substancial do tempo e do custo total de operação de um armazém
+\citep{koster2007,boz2022}. Para reduzir deslocamentos, pedidos são agrupados
+em ondas de coleta (\textit{waves}), de modo que diferentes pedidos possam
+compartilhar corredores e recursos de armazenagem.
+
+O compartilhamento de itens e corredores estabelece relações entre pedidos
+que podem ser representadas por grafos. A Ciência de Redes oferece medidas
+para caracterizar essas relações e algoritmos para identificar estruturas
+como comunidades e regiões densamente conectadas. Essas informações podem
+orientar a formação de uma onda, mas sua utilidade operacional precisa ser
+medida pela qualidade e pela viabilidade das soluções, não apenas por
+métricas estruturais.
+
+Este estudo analisa instâncias oficiais do Desafio de Otimização SBPO 2025 /
+Mercado Livre. Nesse recorte, cada algoritmo procura uma onda viável que
+maximize a razão entre unidades coletadas e corredores visitados, respeitando
+os limites de unidades da onda e a disponibilidade de estoque. Essa avaliação
+de uma única onda não equivale ao problema clássico de agrupar todo o
+\textit{backlog}: por isso, os resultados principais deste artigo são
+interpretados estritamente segundo o objetivo do desafio.
+
+Comparam-se uma referência sem informação explícita de rede (B0) e métodos que
+usam descascamento, comunidades ou conexões entre corredores. Também se
+examina uma ablação da heurística H3, variando o critério de priorização dos
+corredores. As perguntas de pesquisa são:
+\begin{itemize}
+    \item Os métodos que exploram a estrutura de rede obtêm menor \textit{gap}
+    em relação à melhor solução conhecida (BKS) do que a referência B0?
+    \item O desempenho dos métodos varia entre instâncias com diferentes
+    densidades no grafo bipartido pedido--corredor?
+    \item Na H3, medidas como força, grau, PageRank e \textit{k-core} melhoram
+    a solução em relação à força local ponderada?
+\end{itemize}
+
+O objetivo é avaliar empiricamente a contribuição potencial da informação
+relacional para a seleção de uma onda e identificar em quais perfis de rede
+cada método apresenta resultados mais promissores. A análise não pressupõe
+que uma melhora observada entre algoritmos distintos seja, isoladamente,
+efeito causal da Ciência de Redes.

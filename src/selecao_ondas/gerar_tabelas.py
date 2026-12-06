@@ -125,7 +125,7 @@ def tab_heuristicas(h: pd.DataFrame) -> str:
                   f"{int((rede.gap <= 0.01).sum())} & -- & -- \\\\ \\hline")
     return r"""\begin{table}[hbt!]
 \centering
-\caption{Desempenho das heurísticas construtivas nas instâncias oficiais: \textit{gap} em relação à BKS (\%), número de instâncias em que a BKS foi atingida, número de instâncias em que a heurística obteve a melhor razão entre as cinco e tempo médio (s).}
+\caption{Desempenho dos métodos nas instâncias oficiais: \textit{gap} em relação à BKS (\%), número de instâncias em que a BKS foi atingida, número de instâncias em que o método obteve a melhor razão e tempo médio (s).}
 \label{tab:res_heuristicas}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{|c|c|c|c|c|c|c|}
@@ -138,9 +138,105 @@ def tab_heuristicas(h: pd.DataFrame) -> str:
 """
 
 
+def tab_heuristicas_por_esparsidade(h: pd.DataFrame, redes: pd.DataFrame) -> str:
+    chaves = ["dataset", "instancia"]
+    colunas = chaves + [
+        "arestas_GOA", "O_corredores_vertices", "A_vertices",
+    ]
+    r = redes[colunas].drop_duplicates(chaves).copy()
+    pares = r["O_corredores_vertices"] * r["A_vertices"]
+    r["densidade_GOA"] = r["arestas_GOA"].div(pares.where(pares > 0)).fillna(0)
+    instancias = r[chaves + ["densidade_GOA"]].drop_duplicates(chaves)
+    if len(instancias) < 4:
+        return ""
+    instancias["quartil"] = pd.qcut(
+        instancias["densidade_GOA"].rank(method="first"),
+        4,
+        labels=["Q1 (mais esparso)", "Q2", "Q3", "Q4 (mais denso)"],
+    )
+    ordem_metodos = [
+        "B0", "TS", "H1", "H2", "H2-LOUVAIN", "H2-INFOMAP",
+        "H3", "H4", "H4-LOUVAIN", "H4-INFOMAP",
+    ]
+    metodos_presentes = [
+        metodo for metodo in ordem_metodos if metodo in h.metodo.unique()
+    ]
+    metodos = h[h.metodo.isin(metodos_presentes)].merge(
+        instancias, on=chaves, how="inner"
+    )
+    linhas = []
+    for quartil in instancias["quartil"].cat.categories:
+        faixa = instancias[instancias.quartil == quartil]["densidade_GOA"]
+        amostra = metodos[metodos.quartil == quartil]
+        for metodo in metodos_presentes:
+            g = amostra[amostra.metodo == metodo]
+            if g.empty:
+                continue
+            linhas.append(
+                f"{quartil} & {metodo} & {len(g)} & "
+                f"{br(faixa.min(),5)} -- {br(faixa.max(),5)} & "
+                f"{br(g.gap_pct.mean(),1)} & {br(g.gap_pct.median(),1)} & "
+                f"{int((g.gap_pct <= 0.01).sum())} & {br(g.tempo_s.mean(),1)} \\\\"
+            )
+    return r"""\begin{table*}[hbt!]
+\centering
+\caption{Desempenho dos métodos avaliados por quartis da densidade do grafo bipartido pedido--corredor $G_{OA}$. Q1 contém as instâncias mais esparsas. Resultados descritivos; os quartis não controlam porte nem conjunto de dados.}
+\label{tab:heuristicas_esparsidade}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Quartil} & \textbf{Método} & \textbf{Instâncias} & \textbf{Faixa de densidade} & \textbf{Gap médio (\%)} & \textbf{Gap mediano (\%)} & \textbf{BKS} & \textbf{Tempo médio (s)} \\ \hline
+""" + "\n".join(linhas) + r"""
+\end{tabular}%
+}
+\end{table*}
+"""
+
+
+def tab_lotes(lotes: pd.DataFrame) -> str:
+    linhas = []
+    for (dataset, metodo), grupo in lotes.groupby(
+        ["dataset", "metodo"], sort=False
+    ):
+        linhas.append(
+            f"{dataset} & {metodo} & {len(grupo)} & "
+            f"{int((grupo.status == 'completo').sum())} & "
+            f"{br(grupo.cobertura_pct.mean(),1)} & "
+            f"{br(grupo.ondas.mean(),1)} & "
+            f"{br(grupo.corredores_visitados.mean(),1)} & "
+            f"{br(grupo.unidades_por_corredor.mean(),2)} & "
+            f"{br(grupo.tempo_s.mean(),1)} \\\\"
+        )
+    for metodo, grupo in lotes.groupby("metodo", sort=False):
+        linhas.append(
+            f"Todos & {metodo} & {len(grupo)} & "
+            f"{int((grupo.status == 'completo').sum())} & "
+            f"{br(grupo.cobertura_pct.mean(),1)} & "
+            f"{br(grupo.ondas.mean(),1)} & "
+            f"{br(grupo.corredores_visitados.mean(),1)} & "
+            f"{br(grupo.unidades_por_corredor.mean(),2)} & "
+            f"{br(grupo.tempo_s.mean(),1)} \\\\"
+        )
+    linhas[-1] += r" \hline"
+    return r"""\begin{table*}[hbt!]
+\centering
+    \caption{Simulação sequencial do backlog. A cobertura informa a fração de pedidos atendidos em ondas sucessivas; corredores são somados entre ondas e o estoque é descontado após cada uma. Apenas cinco instâncias permitem cobertura integral sob os limites de estoque e $UB$, portanto a incompletude nas demais não indica, por si só, falha heurística.}
+\label{tab:res_lotes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+    \textbf{Conjunto} & \textbf{Método} & \textbf{Instâncias} & \textbf{Backlogs completos} & \textbf{Cobertura (\%)} & \textbf{Ondas médias} & \textbf{Visitas a corredores} & \textbf{Unid./visita} & \textbf{Tempo (s)} \\ \hline
+""" + "\n".join(linhas) + r"""
+\end{tabular}%
+}
+\end{table*}
+"""
+
+
 def tab_heuristicas_completa(h: pd.DataFrame) -> str:
     p = h.pivot_table(index=["dataset", "instancia"], columns="metodo", values="gap_pct")
     bks = h.groupby(["dataset", "instancia"]).BKS.first()
+    metodos = list(p.columns)
     linhas = []
     for (ds, inst), r in p.iterrows():
         mn = r.min()
@@ -148,15 +244,19 @@ def tab_heuristicas_completa(h: pd.DataFrame) -> str:
         linhas.append(f"{ds}-{int(inst):04d} & {br(bks[(ds, inst)], 2)} & " + " & ".join(cel) + r" \\")
     return r"""\begin{table*}[p]
 \centering
-\caption{\textit{Gap} (\%) de cada heurística construtiva em relação à BKS, por instância. Em negrito, o menor \textit{gap} da instância.}
+\caption{\textit{Gap} (\%) de cada método em relação à BKS, por instância. Em negrito, o menor \textit{gap} da instância.}
 \label{tab:ap_heuristicas}
 \scriptsize
-\begin{tabular}{lrrrrrr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l""" + "r" * (len(metodos) + 1) + r"""}
 \hline
-\textbf{Instância} & \textbf{BKS} & \textbf{B0} & \textbf{H1} & \textbf{H2} & \textbf{H3} & \textbf{H4} \\ \hline
+\textbf{Instância} & \textbf{BKS} & """ + " & ".join(
+        rf"\textbf{{{metodo}}}" for metodo in metodos
+    ) + r""" \\ \hline
 """ + "\n".join(linhas) + r"""
 \hline
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 """
 
@@ -174,7 +274,7 @@ def tab_zalando(z: pd.DataFrame) -> str:
             linhas[-1] += r" \hline"
     return r"""\begin{table}[hbt!]
 \centering
-\caption{Heurísticas construtivas nas instâncias convertidas da Zalando (médias de 5 instâncias por porte). Distância (\%) em relação à melhor razão obtida entre as cinco heurísticas.}
+\caption{Métodos nas instâncias convertidas da Zalando (médias de 5 instâncias por porte). Distância (\%) em relação à melhor razão obtida entre os métodos avaliados.}
 \label{tab:res_zalando}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{|c|c|c|c|c|c|c|}
@@ -192,7 +292,15 @@ if __name__ == "__main__":
     c = pd.read_csv(pasta / "instancias_caracterizacao.csv")
     r = pd.read_csv(pasta / "redes_caracterizacao.csv")
     h = pd.read_csv(pasta / "heuristicas_resultados.csv")
-    partes = [tab_instancias_resumo(c), tab_redes(r, c), tab_heuristicas(h)]
+    partes = [
+        tab_instancias_resumo(c),
+        tab_redes(r, c),
+        tab_heuristicas(h),
+        tab_heuristicas_por_esparsidade(h, r),
+    ]
+    lotes = pasta / "lotes_resultados.csv"
+    if lotes.exists():
+        partes.append(tab_lotes(pd.read_csv(lotes)))
     zal = pasta / "heuristicas_zalando.csv"
     if zal.exists():
         partes.append(tab_zalando(pd.read_csv(zal)))

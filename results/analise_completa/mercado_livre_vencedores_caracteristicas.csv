@@ -1,0 +1,29 @@
+caracteristica,metrica_rede,quartil,instancias,melhor_metodo,gap_medio_pct
+Agrupamento $G_A$,agrupamento_GA,Q1,13,H1,8.919467424536755
+Agrupamento $G_A$,agrupamento_GA,Q2,12,TS,5.626543418175451
+Agrupamento $G_A$,agrupamento_GA,Q3,12,H1,5.810075562442709
+Agrupamento $G_A$,agrupamento_GA,Q4,13,H1,2.9544176026268767
+Densidade $G_A$,densidade_GA,Q1,13,H1,5.269694304572844
+Densidade $G_A$,densidade_GA,Q2,12,H1,6.506011388259542
+Densidade $G_A$,densidade_GA,Q3,12,H1,9.443400999663336
+Densidade $G_A$,densidade_GA,Q4,13,TS,2.674012068510528
+Densidade $G_{OA}$,densidade_GOA,Q1,13,H1,5.950628159492967
+Densidade $G_{OA}$,densidade_GOA,Q2,12,H1,2.9638209119029275
+Densidade $G_{OA}$,densidade_GOA,Q3,12,H1,9.362864306325958
+Densidade $G_{OA}$,densidade_GOA,Q4,13,TS,4.536240849336029
+Densidade $G_O$,densidade_GO_corredores,Q1,13,H1; H4; H4-INFOMAP,2.403105602932968
+Densidade $G_O$,densidade_GO_corredores,Q2,12,TS,6.210885817702289
+Densidade $G_O$,densidade_GO_corredores,Q3,12,TS,4.621814178050941
+Densidade $G_O$,densidade_GO_corredores,Q4,13,H4,6.438386711875614
+Isolados em $G_A$,isolados_GA,Q1,13,H1,9.515566391683386
+Isolados em $G_A$,isolados_GA,Q2,12,TS,3.5169793854060925
+Isolados em $G_A$,isolados_GA,Q3,12,H1,6.102218596457001
+Isolados em $G_A$,isolados_GA,Q4,13,H1,3.2685631675450724
+Componente gigante $G_A$,maior_componente_GA,Q1,13,H1,2.855521287726565
+Componente gigante $G_A$,maior_componente_GA,Q2,12,H1,10.436516605779868
+Componente gigante $G_A$,maior_componente_GA,Q3,12,TS,3.18714586121054
+Componente gigante $G_A$,maior_componente_GA,Q4,13,H1,5.951714241016225
+Modularidade $G_A$,modularidade_GA,Q1,13,H1; H4; H4-INFOMAP,1.6750626751869244
+Modularidade $G_A$,modularidade_GA,Q2,12,TS,5.4996807947619955
+Modularidade $G_A$,modularidade_GA,Q3,12,TS,5.068990753587602
+Modularidade $G_A$,modularidade_GA,Q4,13,H1,9.415568690630998
