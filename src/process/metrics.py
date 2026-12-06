@@ -60,19 +60,11 @@ class Metrics:
             diameter = 0
 
         local_clustering = [
-            float(value)
-            for value in network.transitivity_local_undirected(mode="zero")
+            float(value) for value in network.transitivity_local_undirected(mode="zero")
         ]
         articulation_points = list(network.articulation_points())
-        bridges = [
-            tuple(network.es[edge_id].tuple)
-            for edge_id in network.bridges()
-        ]
-        isolated_nodes = [
-            vertex.index
-            for vertex in network.vs
-            if vertex.degree() == 0
-        ]
+        bridges = [tuple(network.es[edge_id].tuple) for edge_id in network.bridges()]
+        isolated_nodes = [vertex.index for vertex in network.vs if vertex.degree() == 0]
 
         weights = (
             [float(value) for value in network.es["weight"]]
@@ -90,6 +82,7 @@ class Metrics:
             "num_edges": num_edges,
             "density": float(network.density(loops=False)),
             "average_degree": float(np.mean(degrees)) if degrees else 0.0,
+            "cv_degree": float(np.std(degrees) / np.mean(degrees)) if degrees else 0.0,
             "average_distance": average_distance,
             "diameter": diameter,
             "metcalfe_value": num_nodes**2,
@@ -101,10 +94,12 @@ class Metrics:
             "local_clustering": local_clustering,
             "average_clustering": float(
                 network.transitivity_avglocal_undirected(mode="zero")
-            ) if num_nodes else 0.0,
-            "global_clustering": float(
-                network.transitivity_undirected(mode="zero")
-            ) if num_nodes else 0.0,
+            )
+            if num_nodes
+            else 0.0,
+            "global_clustering": float(network.transitivity_undirected(mode="zero"))
+            if num_nodes
+            else 0.0,
             "largest_component_size": largest_component_size,
             "isolated_nodes": isolated_nodes,
             "num_isolated_nodes": len(isolated_nodes),
@@ -128,3 +123,19 @@ class Metrics:
             writer.writerow(row)
 
         return metrics
+
+    def save_essential_csv(self, output_path: str | Path):
+        csv_path = Path(output_path)
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+
+        metrics = self.compute_metrics()
+        essentials = ["num_edges", "density", "cv_degree", "global_clustering"]
+
+        row = {key: value for key, value in metrics.items() if key in essentials}
+        file = not csv_path.is_file() or csv_path.stat().st_size == 0
+
+        with csv_path.open("a", newline="", encoding="utf-8") as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=row.keys())
+            if file:
+                writer.writeheader()
+            writer.writerow(row)
