@@ -1,0 +1,11 @@
+dataset,instance,method,feasible,orders,picked_items,picklists,total_distance,runtime_s,seed
+Zalando-small,small-0,DGA,True,112,266,31,5768,1.069,1
+Zalando-small,small-0,RDGA,True,98,264,21,10090,0.0038,1
+Zalando-small,small-1,DGA,True,106,263,28,5134,1.055,1
+Zalando-small,small-1,RDGA,True,100,262,20,10010,0.005,1
+Zalando-small,small-2,DGA,True,108,258,25,5378,1.0022,1
+Zalando-small,small-2,RDGA,True,104,257,25,10238,0.0036,1
+Zalando-small,small-3,DGA,True,113,265,30,5360,1.0466,1
+Zalando-small,small-3,RDGA,True,99,266,21,9962,0.0038,1
+Zalando-small,small-4,DGA,True,114,265,30,5446,1.3666,1
+Zalando-small,small-4,RDGA,True,98,265,20,10060,0.0037,1

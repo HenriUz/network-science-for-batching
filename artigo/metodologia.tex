@@ -1,0 +1,99 @@
+\section{Metodologia}
+\label{metodologia}
+
+\subsection{Dados e protocolo experimental}
+
+A análise quantitativa utiliza as 50 instâncias oficiais do desafio
+SBPO 2025 / Mercado Livre: 20 do conjunto A, 15 do conjunto B e 15 do conjunto
+X. As melhores soluções conhecidas foram verificadas com o avaliador do
+projeto. Para cada instância foram comparados B0, TS, H1--H4 e as variantes de
+comunidade. O arquivo consolidado contém 500 registros (dez métodos por
+instância): os 450 resultados históricos dos outros métodos e uma execução
+adicional de TS nas 50 instâncias oficiais. Cada solução produzida por TS foi
+revalidada com a função avaliadora do projeto antes do cálculo do \textit{gap}.
+
+TS inicia pela solução B0 e usa 20 iterações no máximo, tenure tabu 7, até
+seis candidatos por tipo de movimento, parada após oito iterações sem melhorar
+a melhor solução e semente fixa 0. Cada movimento adiciona, remove ou troca
+corredores; a busca conserva o melhor incumbente, portanto não pode retornar
+uma razão inferior à inicial de B0.
+
+Cada solução é validada quanto à carga da onda e à cobertura da demanda pelo
+estoque dos corredores. O indicador de qualidade é o \textit{gap} percentual
+em relação à BKS:
+\begin{equation}
+\label{eq:gap_bks}
+\mathrm{gap}(\%) =
+100\,\frac{\mathrm{BKS}-R_{\mathrm{alg}}}{\mathrm{BKS}},
+\end{equation}
+em que $R_{\mathrm{alg}}$ é a razão unidades/corredores da solução. Um
+\textit{gap} nulo indica igualdade com a BKS; um valor positivo indica uma
+solução inferior; um valor negativo deve ser verificado como possível
+superação da referência. Considera-se atingida a BKS quando a diferença
+registrada é de no máximo $0{,}01$ ponto percentual. Também são reportados o
+\textit{gap} médio e mediano, o número de instâncias em que cada método
+alcança a BKS, a contagem de melhores razões por instância e o tempo médio
+registrado. Empates podem fazer com que mais de um método seja contado como
+melhor na mesma instância.
+
+Para comparar TS pareadamente com cada um dos nove métodos anteriores,
+aplica-se o teste bilateral de Wilcoxon aos \textit{gaps} por instância. Os
+nove valores-p são corrigidos em conjunto pelo método de Holm. As comparações
+por conjunto e por quartil de densidade são descritivas, sem testes
+confirmatórios por subgrupo.
+
+\subsection{Caracterização estrutural e análise por densidade}
+
+A densidade usada para estratificar as instâncias é a do grafo bipartido
+$G_{OA}$:
+\begin{equation}
+\label{eq:densidade_goa}
+\rho_{OA} =
+\frac{|E_{OA}|}{|\mathcal{O}|\,|\mathcal{A}|}.
+\end{equation}
+As 50 instâncias são ordenadas por $\rho_{OA}$ e divididas em quatro
+quartis: Q1 (mais esparso, 13 instâncias), Q2 (12), Q3 (12) e Q4 (mais denso,
+13). A comparação por quartil é descritiva; ela não controla porte da
+instância, conjunto de origem ou outras propriedades da rede.
+
+O quartil Q4 contém a instância A-0020, com apenas cinco pedidos e cinco
+corredores e densidade $0{,}96$. Como uma rede pequena pode ter densidade
+extrema sem representar uma instância de grande porte, a interpretação de Q4
+é acompanhada por uma análise de sensibilidade sem A-0020.
+
+\subsection{Ablação de métricas na H3}
+
+A H3 original prioriza a força local ponderada dos corredores em relação ao
+conjunto já aberto. A ablação mantém o restante do procedimento e substitui
+somente essa regra por grau local, força global, grau global, PageRank ou
+\textit{k-core}. Cada alternativa é comparada à força local por instância,
+com teste bilateral de Wilcoxon pareado sobre os \textit{gaps}. Os valores-p
+são corrigidos pelo método de Holm para as cinco comparações. Essa ablação
+permite avaliar o efeito do critério de prioridade dentro da H3, sem
+confundi-lo com a troca de toda a heurística.
+
+\subsection{Experimento sequencial do backlog e limites de escopo}
+
+O documento oficial define a seleção de uma única \textit{wave}; não define
+uma partição do backlog completo nem fornece distâncias entre corredores.
+Como experimento complementar, B0, TS e H1 são aplicadas repetidamente:
+pedidos atendidos são removidos, o estoque usado é descontado e cada onda
+respeita $UB$; o limite inferior $LB$ do desafio não é imposto a cada lote.
+Registram-se cobertura, completude, número de ondas e visitas agregadas a
+corredores. O motivo de interrupção diferencia déficit de estoque para os
+pedidos restantes, pedido individual acima de $UB$ e ausência de onda viável
+encontrada pelo método. Visitas não são distância ou custo de rota.
+
+Antes de interpretar completude, verifica-se uma condição necessária para
+atribuir todo o backlog: a demanda total de cada item não pode exceder o
+estoque agregado, e nenhum pedido pode exceder $UB$. Apenas cinco das 50
+instâncias satisfazem ambas as condições; 44 têm déficit global de pelo menos
+um item e uma contém pedido acima de $UB$. Portanto, a avaliação de lote com
+estoque consumido não pode ser interpretada como comparação de cobertura
+completa em todas as instâncias. Ela é uma extensão sequencial restrita pelos
+dados, não uma solução do OBP clássico de minimização do percurso total.
+
+Os resultados principais continuam sendo os da melhor onda comparada à BKS.
+Os tempos são referências de execuções determinísticas neste ambiente; como
+o CSV não preserva uma configuração de hardware padronizada, não são um
+benchmark universal.

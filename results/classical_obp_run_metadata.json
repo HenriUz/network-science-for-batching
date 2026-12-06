@@ -1,0 +1,32 @@
+{
+  "benchmark": "Zalando Team BART, batching-benchmarks",
+  "benchmark_url": "https://github.com/zalandoresearch/batching-benchmarks",
+  "benchmark_revision": "79efebf58b7396bb329bc3896028fe415cc90d62",
+  "benchmark_license": "MIT",
+  "dataset": "five generated small instances, all 500 orders assigned",
+  "objective": "sum of closed picklist travel distances from the published route evaluator",
+  "baselines": {
+    "DGA-full": "public DGA with minimum requested items set to total demand",
+    "RDGA-full": "public randomized DGA with minimum requested items set to total demand"
+  },
+  "tabu_search": {
+    "iterations": 15,
+    "candidates_per_iteration": 8,
+    "tabu_tenure": 5,
+    "initial_solution": "DGA-full order sequence"
+  },
+  "genetic_algorithm": {
+    "population_size": 12,
+    "generations": 10,
+    "tournament_size": 3,
+    "initial_population": "DGA-full order sequence plus seeded random permutations"
+  },
+  "network_guidance": {
+    "nodes": "orders",
+    "edges": "orders share at least one requested article",
+    "edge_weight": "sum of 1/log(1 + number of orders containing the shared article)",
+    "mutation_or_move": "swap an order with a high-affinity neighbor from another batch"
+  },
+  "seeds": "0 through 4 for RDGA, TS, TS-network, GA and GA-network",
+  "limitation": "No BKS for the full-backlog variant; five small instances do not support generalization to dense networks."
+}

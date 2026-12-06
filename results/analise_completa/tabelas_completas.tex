@@ -1,0 +1,229 @@
+\begin{table*}[t]
+\centering
+\caption{Resultados nas 50 instâncias oficiais do desafio SBPO: gap para a BKS, frequência de igualdade ou superação da referência, vitórias por instância e tempo. A BKS foi validada em 50/50 casos.}
+\label{tab:resultados_completos_oficiais}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\hline
+\textbf{Método} & \textbf{Gap médio (\%)} & \textbf{Gap mediano (\%)} & \textbf{BKS} & \textbf{Superou BKS} & \textbf{Melhor razão} & \textbf{Tempo (s)} \\ \hline
+B0 & 22{,}32 & 17{,}72 & 2/50 & 0 & 3 & 0{,}10 \\
+H1 & 5{,}99 & 2{,}26 & 14/50 & 0 & 32 & 5{,}13 \\
+H2 & 17{,}27 & 13{,}80 & 9/50 & 0 & 10 & 28{,}18 \\
+H2-INFOMAP & 41{,}85 & 30{,}94 & 6/50 & 0 & 6 & 18{,}60 \\
+H2-LOUVAIN & 32{,}80 & 31{,}68 & 6/50 & 0 & 7 & 11{,}52 \\
+H3 & 11{,}67 & 8{,}44 & 8/50 & 0 & 10 & 9{,}44 \\
+H4 & 7{,}31 & 3{,}35 & 14/50 & 0 & 30 & 13{,}02 \\
+H4-INFOMAP & 8{,}37 & 4{,}43 & 13/50 & 0 & 28 & 4{,}81 \\
+H4-LOUVAIN & 8{,}07 & 4{,}49 & 14/50 & 0 & 27 & 6{,}58 \\
+TS & 7{,}71 & 4{,}10 & 9/50 & 0 & 25 & 4{,}32 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Método com menor gap médio em cada quartil das características estruturais. Os quartis são descritivos; empates são listados.}
+\label{tab:melhor_metodo_caracteristicas}
+\scriptsize
+\begin{tabular}{llrlr}
+\hline
+\textbf{Característica} & \textbf{Quartil} & \textbf{n} & \textbf{Método(s)} & \textbf{Gap médio (\%)} \\ \hline
+Agrupamento $G_A$ & Q1 & 13 & H1 & 8{,}92 \\
+Agrupamento $G_A$ & Q2 & 12 & TS & 5{,}63 \\
+Agrupamento $G_A$ & Q3 & 12 & H1 & 5{,}81 \\
+Agrupamento $G_A$ & Q4 & 13 & H1 & 2{,}95 \\
+Densidade $G_A$ & Q1 & 13 & H1 & 5{,}27 \\
+Densidade $G_A$ & Q2 & 12 & H1 & 6{,}51 \\
+Densidade $G_A$ & Q3 & 12 & H1 & 9{,}44 \\
+Densidade $G_A$ & Q4 & 13 & TS & 2{,}67 \\
+Densidade $G_{OA}$ & Q1 & 13 & H1 & 5{,}95 \\
+Densidade $G_{OA}$ & Q2 & 12 & H1 & 2{,}96 \\
+Densidade $G_{OA}$ & Q3 & 12 & H1 & 9{,}36 \\
+Densidade $G_{OA}$ & Q4 & 13 & TS & 4{,}54 \\
+Densidade $G_O$ & Q1 & 13 & H1; H4; H4-INFOMAP & 2{,}40 \\
+Densidade $G_O$ & Q2 & 12 & TS & 6{,}21 \\
+Densidade $G_O$ & Q3 & 12 & TS & 4{,}62 \\
+Densidade $G_O$ & Q4 & 13 & H4 & 6{,}44 \\
+Isolados em $G_A$ & Q1 & 13 & H1 & 9{,}52 \\
+Isolados em $G_A$ & Q2 & 12 & TS & 3{,}52 \\
+Isolados em $G_A$ & Q3 & 12 & H1 & 6{,}10 \\
+Isolados em $G_A$ & Q4 & 13 & H1 & 3{,}27 \\
+Componente gigante $G_A$ & Q1 & 13 & H1 & 2{,}86 \\
+Componente gigante $G_A$ & Q2 & 12 & H1 & 10{,}44 \\
+Componente gigante $G_A$ & Q3 & 12 & TS & 3{,}19 \\
+Componente gigante $G_A$ & Q4 & 13 & H1 & 5{,}95 \\
+Modularidade $G_A$ & Q1 & 13 & H1; H4; H4-INFOMAP & 1{,}68 \\
+Modularidade $G_A$ & Q2 & 12 & TS & 5{,}50 \\
+Modularidade $G_A$ & Q3 & 12 & TS & 5{,}07 \\
+Modularidade $G_A$ & Q4 & 13 & H1 & 9{,}42 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Desempenho por quartis da densidade do grafo bipartido pedido--corredor $G_{OA}$. Q1 contém as instâncias mais esparsas. Resultados descritivos, sem interpretação causal.}
+\label{tab:resultados_por_densidade}
+\scriptsize
+\begin{tabular}{llrrrr}
+\hline
+\textbf{Quartil} & \textbf{Método} & \textbf{Instâncias} & \textbf{Gap médio (\%)} & \textbf{BKS} & \textbf{Melhor razão} \\ \hline
+Q1 & B0 & 13 & 20{,}23 & 0 & 0 \\
+Q2 & B0 & 12 & 26{,}39 & 0 & 1 \\
+Q3 & B0 & 12 & 29{,}83 & 1 & 1 \\
+Q4 & B0 & 13 & 13{,}73 & 1 & 1 \\
+Q1 & H1 & 13 & 5{,}95 & 1 & 8 \\
+Q2 & H1 & 12 & 2{,}96 & 4 & 10 \\
+Q3 & H1 & 12 & 9{,}36 & 4 & 8 \\
+Q4 & H1 & 13 & 5{,}71 & 5 & 6 \\
+Q1 & H2 & 13 & 22{,}29 & 0 & 0 \\
+Q2 & H2 & 12 & 25{,}82 & 1 & 1 \\
+Q3 & H2 & 12 & 15{,}05 & 4 & 5 \\
+Q4 & H2 & 13 & 6{,}42 & 4 & 4 \\
+Q1 & H2-INFOMAP & 13 & 73{,}69 & 0 & 0 \\
+Q2 & H2-INFOMAP & 12 & 61{,}85 & 1 & 1 \\
+Q3 & H2-INFOMAP & 12 & 25{,}15 & 1 & 1 \\
+Q4 & H2-INFOMAP & 13 & 6{,}97 & 4 & 4 \\
+Q1 & H2-LOUVAIN & 13 & 50{,}04 & 0 & 0 \\
+Q2 & H2-LOUVAIN & 12 & 48{,}75 & 1 & 1 \\
+Q3 & H2-LOUVAIN & 12 & 27{,}21 & 1 & 1 \\
+Q4 & H2-LOUVAIN & 13 & 6{,}00 & 4 & 5 \\
+Q1 & H3 & 13 & 16{,}55 & 0 & 0 \\
+Q2 & H3 & 12 & 8{,}12 & 3 & 3 \\
+Q3 & H3 & 12 & 16{,}29 & 1 & 3 \\
+Q4 & H3 & 13 & 5{,}78 & 4 & 4 \\
+Q1 & H4 & 13 & 7{,}16 & 1 & 8 \\
+Q2 & H4 & 12 & 4{,}71 & 4 & 9 \\
+Q3 & H4 & 12 & 12{,}07 & 4 & 7 \\
+Q4 & H4 & 13 & 5{,}46 & 5 & 6 \\
+Q1 & H4-INFOMAP & 13 & 7{,}16 & 1 & 8 \\
+Q2 & H4-INFOMAP & 12 & 4{,}71 & 4 & 9 \\
+Q3 & H4-INFOMAP & 12 & 12{,}01 & 4 & 7 \\
+Q4 & H4-INFOMAP & 13 & 9{,}58 & 4 & 4 \\
+Q1 & H4-LOUVAIN & 13 & 9{,}03 & 1 & 6 \\
+Q2 & H4-LOUVAIN & 12 & 4{,}71 & 4 & 9 \\
+Q3 & H4-LOUVAIN & 12 & 13{,}19 & 4 & 6 \\
+Q4 & H4-LOUVAIN & 13 & 5{,}50 & 5 & 6 \\
+Q1 & TS & 13 & 7{,}02 & 0 & 5 \\
+Q2 & TS & 12 & 5{,}75 & 2 & 4 \\
+Q3 & TS & 12 & 13{,}86 & 1 & 5 \\
+Q4 & TS & 13 & 4{,}54 & 6 & 11 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Resultados oficiais separados pelos conjuntos A, B e X.}
+\label{tab:resultados_por_conjunto}
+\scriptsize
+\begin{tabular}{llrrrrr}
+\hline
+\textbf{Conjunto} & \textbf{Método} & \textbf{Gap médio (\%)} & \textbf{Gap mediano (\%)} & \textbf{BKS} & \textbf{Melhor razão} & \textbf{Tempo (s)} \\ \hline
+A & B0 & 26{,}82 & 28{,}02 & 2/20 & 2 & 0{,}05 \\
+A & H1 & 6{,}34 & 1{,}55 & 9/20 & 14 & 1{,}14 \\
+A & H2 & 12{,}36 & 5{,}26 & 8/20 & 8 & 5{,}97 \\
+A & H2-INFOMAP & 26{,}17 & 18{,}74 & 5/20 & 5 & 1{,}29 \\
+A & H2-LOUVAIN & 20{,}89 & 20{,}85 & 5/20 & 6 & 2{,}39 \\
+A & H3 & 12{,}86 & 8{,}91 & 6/20 & 7 & 2{,}36 \\
+A & H4 & 7{,}74 & 1{,}55 & 9/20 & 13 & 2{,}79 \\
+A & H4-INFOMAP & 9{,}87 & 1{,}96 & 8/20 & 11 & 1{,}11 \\
+A & H4-LOUVAIN & 8{,}51 & 3{,}60 & 9/20 & 11 & 1{,}21 \\
+A & TS & 10{,}86 & 5{,}64 & 7/20 & 9 & 1{,}91 \\
+B & B0 & 21{,}52 & 20{,}25 & 0/15 & 1 & 0{,}12 \\
+B & H1 & 5{,}94 & 4{,}20 & 3/15 & 7 & 6{,}04 \\
+B & H2 & 21{,}43 & 23{,}43 & 1/15 & 1 & 23{,}36 \\
+B & H2-INFOMAP & 52{,}55 & 63{,}98 & 1/15 & 1 & 4{,}95 \\
+B & H2-LOUVAIN & 39{,}58 & 37{,}60 & 1/15 & 1 & 9{,}43 \\
+B & H3 & 10{,}77 & 8{,}19 & 1/15 & 1 & 10{,}98 \\
+B & H4 & 6{,}01 & 4{,}46 & 3/15 & 7 & 15{,}43 \\
+B & H4-INFOMAP & 6{,}60 & 6{,}59 & 3/15 & 7 & 5{,}61 \\
+B & H4-LOUVAIN & 6{,}68 & 4{,}46 & 3/15 & 7 & 7{,}90 \\
+B & TS & 5{,}31 & 3{,}53 & 2/15 & 10 & 5{,}19 \\
+X & B0 & 17{,}12 & 6{,}64 & 0/15 & 0 & 0{,}14 \\
+X & H1 & 5{,}57 & 4{,}35 & 2/15 & 11 & 9{,}52 \\
+X & H2 & 19{,}68 & 23{,}37 & 0/15 & 1 & 62{,}60 \\
+X & H2-INFOMAP & 52{,}06 & 53{,}15 & 0/15 & 0 & 55{,}33 \\
+X & H2-LOUVAIN & 41{,}90 & 45{,}94 & 0/15 & 0 & 25{,}79 \\
+X & H3 & 10{,}97 & 8{,}79 & 1/15 & 2 & 17{,}32 \\
+X & H4 & 8{,}03 & 4{,}51 & 2/15 & 10 & 24{,}27 \\
+X & H4-INFOMAP & 8{,}12 & 4{,}51 & 2/15 & 10 & 8{,}95 \\
+X & H4-LOUVAIN & 8{,}89 & 4{,}51 & 2/15 & 9 & 12{,}42 \\
+X & TS & 5{,}92 & 4{,}51 & 0/15 & 6 & 6{,}67 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Ablação oficial da regra de priorização da H3. O perfil PageRank descreve os corredores selecionados, não uma classificação de instâncias por PageRank global.}
+\label{tab:ablation_h3_centralidades}
+\scriptsize
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Critério H3} & \textbf{Gap médio (\%)} & \textbf{BKS} & \textbf{Percentil médio PageRank} & \textbf{Fração top 10\%} \\ \hline
+forca & 13{,}57 & 8/50 & 0{,}95 & 0{,}86 \\
+forca_local & 11{,}67 & 8/50 & 0{,}93 & 0{,}79 \\
+grau & 32{,}91 & 5/50 & 0{,}83 & 0{,}46 \\
+grau_local & 32{,}39 & 6/50 & 0{,}74 & 0{,}36 \\
+k_core & 36{,}30 & 6/50 & 0{,}72 & 0{,}33 \\
+pagerank & 14{,}33 & 8/50 & 0{,}95 & 0{,}84 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{OBP clássico de backlog completo no benchmark Zalando pequeno e em instâncias sintéticas. O objetivo é distância de percurso, sem BKS; não comparar esses valores com o gap SBPO.}
+\label{tab:obp_classico_completo}
+\scriptsize
+\begin{tabular}{llrrrr}
+\hline
+\textbf{Perfil} & \textbf{Método} & \textbf{Distância média} & \textbf{Melhoria vs DGA (\%)} & \textbf{Densidade média} & \textbf{CV PageRank médio} \\ \hline
+dense & DGA-full & 8182{,}4 & 0{,}00 & 0{,}8553 & 0{,}031 \\
+dense & GA & 8147{,}6 & 0{,}42 & 0{,}8553 & 0{,}031 \\
+dense & GA-network & 8139{,}2 & 0{,}52 & 0{,}8553 & 0{,}031 \\
+dense & RDGA-full & 9885{,}1 & -20{,}85 & 0{,}8553 & 0{,}031 \\
+dense & TS & 8114{,}5 & 0{,}82 & 0{,}8553 & 0{,}031 \\
+dense & TS-network & 8069{,}1 & 1{,}36 & 0{,}8553 & 0{,}031 \\
+hub & DGA-full & 15383{,}2 & 0{,}00 & 0{,}0192 & 1{,}897 \\
+hub & GA & 15197{,}8 & 1{,}21 & 0{,}0192 & 1{,}897 \\
+hub & GA-network & 15223{,}8 & 1{,}03 & 0{,}0192 & 1{,}897 \\
+hub & RDGA-full & 18753{,}8 & -21{,}99 & 0{,}0192 & 1{,}897 \\
+hub & TS & 15117{,}0 & 1{,}72 & 0{,}0192 & 1{,}897 \\
+hub & TS-network & 15189{,}9 & 1{,}24 & 0{,}0192 & 1{,}897 \\
+small & DGA-full & 42284{,}4 & 0{,}00 & 0{,}0019 & 0{,}716 \\
+small & GA & 42150{,}2 & 0{,}32 & 0{,}0019 & 0{,}716 \\
+small & GA-network & 42168{,}6 & 0{,}27 & 0{,}0019 & 0{,}716 \\
+small & RDGA-full & 52335{,}9 & -23{,}79 & 0{,}0019 & 0{,}716 \\
+small & TS & 42021{,}0 & 0{,}62 & 0{,}0019 & 0{,}716 \\
+small & TS-network & 41905{,}2 & 0{,}90 & 0{,}0019 & 0{,}716 \\
+sparse & DGA-full & 13474{,}0 & 0{,}00 & 0{,}0000 & 0{,}000 \\
+sparse & GA & 13282{,}0 & 1{,}42 & 0{,}0000 & 0{,}000 \\
+sparse & GA-network & 13282{,}0 & 1{,}42 & 0{,}0000 & 0{,}000 \\
+sparse & RDGA-full & 16604{,}5 & -23{,}26 & 0{,}0000 & 0{,}000 \\
+sparse & TS & 13120{,}2 & 2{,}61 & 0{,}0000 & 0{,}000 \\
+sparse & TS-network & 13120{,}2 & 2{,}61 & 0{,}0000 & 0{,}000 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Efeito pareado da orientação por rede no OBP clássico. Redução positiva significa menor distância para a variante guiada.}
+\label{tab:obp_classico_ablation}
+\scriptsize
+\begin{tabular}{llrrr}
+\hline
+\textbf{Perfil} & \textbf{Comparação} & \textbf{Pares} & \textbf{Redução média (\%)} & \textbf{Vitórias/empates/derrotas} \\ \hline
+dense & TS vs. TS-network & 25 & 0{,}55 & 9/11/5 \\
+dense & GA vs. GA-network & 25 & 0{,}09 & 8/12/5 \\
+hub & TS vs. TS-network & 25 & -0{,}50 & 8/0/17 \\
+hub & GA vs. GA-network & 25 & -0{,}19 & 10/1/14 \\
+small & TS vs. TS-network & 25 & 0{,}27 & 16/0/9 \\
+small & GA vs. GA-network & 25 & -0{,}05 & 11/2/12 \\
+sparse & TS vs. TS-network & 25 & 0{,}00 & 0/25/0 \\
+sparse & GA vs. GA-network & 25 & 0{,}00 & 0/25/0 \\
+\hline
+\end{tabular}
+\end{table*}

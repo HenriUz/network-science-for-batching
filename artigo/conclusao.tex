@@ -1,0 +1,72 @@
+\section{Considerações Finais}
+\label{sec:consideracoes_finais}
+
+Nos resultados oficiais disponíveis para a escolha de uma única onda, H1
+apresentou o melhor desempenho agregado: \textit{gap} médio de $5{,}99\%$,
+mediano de $2{,}26\%$ e 14 BKS atingidas em 50 instâncias. H4 (Leiden) foi
+competitivo, com \textit{gap} médio de $7{,}31\%$ e o mesmo número de BKS
+atingidas. A Busca Tabu, executada nas mesmas 50 instâncias, obteve
+\textit{gap} médio de $7{,}71\%$, mediano de $4{,}10\%$ e nove BKS. B0 teve
+\textit{gap} médio de $22{,}32\%$ e atingiu duas BKS. TS melhorou B0 em 40
+instâncias e empatou em 10, sem derrotas; como TS inicia em B0 e conserva o
+melhor incumbente, essa propriedade é esperada. A melhora pareada foi
+significativa após Holm ($p=3{,}21\times10^{-7}$).
+
+H1 teve menor \textit{gap} que TS em média (diferença de $1{,}72$ ponto
+percentual) e atingiu mais BKS (14 contra 9), mas a diferença pareada não foi
+significativa após Holm ($p=1{,}000$). Portanto, H1 é numericamente a melhor
+no agregado, mas os dados não sustentam afirmar que seja estatisticamente
+superior a TS. TS também não diferiu significativamente de H4 após correção.
+
+Esses resultados fornecem evidência de que heurísticas que exploram
+informação relacional podem ser úteis para a formação da melhor onda. Eles
+não provam um efeito universal ou causal da Ciência de Redes, pois a
+comparação entre B0 e H1 também envolve estratégias de busca diferentes. A
+ablação da H3 permite uma conclusão mais específica: a força local ponderada
+foi a regra mais consistente; PageRank e força global não apresentaram
+melhora estatisticamente significativa após Holm, enquanto grau e
+\textit{k-core} tiveram desempenho significativamente inferior.
+
+Em um experimento separado de OBP com custo de percurso e backlog completo,
+cinco instâncias pequenas da Zalando foram avaliadas. A TS orientada por
+afinidade entre pedidos reduziu a distância média em aproximadamente
+$0{,}28\%$ frente à TS sem rede, mas essa diferença é apenas descritiva. No GA,
+a variante orientada por rede não melhorou a distância média. Todas as cinco
+redes eram muito esparsas, e o coeficiente de variação de PageRank variou
+pouco; portanto, esses dados não permitem concluir como os métodos se
+comportam em redes densas nem construir um classificador confiável por
+densidade ou centralidade. Não há BKS para a variante de backlog completo.
+
+Um ensaio separado com dados sintéticos controlados encontrou melhora
+descritiva de TS-network e GA-network no perfil denso (respectivamente,
+$0{,}55\%$ e $0{,}09\%$) e piora no perfil hub-and-spoke (respectivamente,
+$0{,}50\%$ e $0{,}19\%$). No perfil sem arestas, as versões com e sem rede
+empataram. Esse resultado sugere que o efeito da orientação depende da
+estrutura, mas há apenas cinco instâncias sintéticas por perfil e as
+diferenças não foram uniformes; não se pode atribuir causalidade apenas à
+densidade/PageRank nem generalizar para dados reais.
+
+O perfil de densidade sugere, como hipótese de seleção a validar, usar H1
+como primeira opção em instâncias esparsas ou de densidade intermediária e
+considerar TS nas mais densas. A liderança descritiva de TS no quartil Q4
+permanece ao excluir A-0020, mas a estratificação não controla porte nem
+conjunto de origem e não prova superioridade estatística. Trata-se de uma
+indicação empírica inicial, não de um classificador de algoritmos validado.
+As estratificações por densidade de $G_A$ e $G_O$, isolados, componente
+gigante, agrupamento e modularidade também apresentaram vencedores distintos
+entre os quartis, reforçando que nenhuma característica isolada permite
+recomendar universalmente um método.
+
+Os resultados quantitativos da onda única respondem à função objetivo oficial
+e à BKS. A Busca Tabu foi efetivamente testada em todos os 50 casos; o efeito
+observado é claro frente a B0, mas não representa um ganho demonstrado frente
+a H1 ou H4. A simulação sequencial do desafio é limitada pela viabilidade do
+estoque e pela ausência de distâncias. O experimento Zalando avalia backlog
+completo e percurso, mas é pequeno e exploratório; ele complementa, sem
+substituir, a comparação oficial da onda única.
+
+Como próximos passos, recomenda-se comparar versões pareadas da mesma
+heurística com e sem orientação de rede, testar a regra de seleção sugerida
+pelos quartis em instâncias independentes, ampliar os testes de TS e GA para
+mais escalas e estruturas de rede e avaliar o efeito de PageRank em um
+conjunto com variação estrutural suficiente.

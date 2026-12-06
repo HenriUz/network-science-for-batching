@@ -1,4 +1,4 @@
-"""Executa B0, H1--H4 em todas as instâncias oficiais e compara com a BKS.
+"""Executa B0, Tabu Search e H1--H4 nas instâncias oficiais e compara com a BKS.
 
 Uso: python rodar_heuristicas.py <repo_desafio> <saida.csv> [conjuntos...]   (ex.: a b x)
 """

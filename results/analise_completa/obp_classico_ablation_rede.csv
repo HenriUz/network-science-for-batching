@@ -1,0 +1,9 @@
+perfil,baseline,guiado_por_rede,pares,reducao_media_pct,vitorias,empates,derrotas
+dense,TS,TS-network,25,0.5482855249221361,9,11,5
+dense,GA,GA-network,25,0.09434676807401826,8,12,5
+hub,TS,TS-network,25,-0.4977853374562673,8,0,17
+hub,GA,GA-network,25,-0.18501526902948115,10,1,14
+small,TS,TS-network,25,0.2737363657895475,16,0,9
+small,GA,GA-network,25,-0.04635038626531296,11,2,12
+sparse,TS,TS-network,25,0.0,0,25,0
+sparse,GA,GA-network,25,0.0,0,25,0

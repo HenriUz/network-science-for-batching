@@ -1,0 +1,78 @@
+{
+  "experiment": "controlled_synthetic_full_backlog_obp",
+  "generator": "src/selecao_ondas/gerar_instancias_sinteticas_obp.py",
+  "generator_command": "python src/selecao_ondas/gerar_instancias_sinteticas_obp.py results/classical_obp_synthetic_instances --replicates 5 --orders 100",
+  "runner": "src/selecao_ondas/rodar_classical_obp.py",
+  "runner_command": "PYTHONPATH=src/selecao_ondas python src/selecao_ondas/rodar_classical_obp.py results/classical_obp_synthetic_instances /caminho/para/batching-benchmarks results/classical_obp_synthetic_network_search.csv --prefix sparse --prefix dense --prefix hub --seeds 5",
+  "profiles": {
+    "sparse": {
+      "instances": 5,
+      "orders_per_instance": 100,
+      "density_mean": 0.0,
+      "isolate_fraction_mean": 1.0,
+      "pagerank_cv_mean": 0.0,
+      "distance_means": {
+        "DGA-full": 13474.0,
+        "RDGA-full": 16604.48,
+        "TS": 13120.24,
+        "TS-network": 13120.24,
+        "GA": 13282.0,
+        "GA-network": 13282.0
+      },
+      "network_effect": {
+        "TS_mean_paired_distance_reduction_pct": 0.0,
+        "TS_wins_ties_losses": [0, 25, 0],
+        "GA_mean_paired_distance_reduction_pct": 0.0,
+        "GA_wins_ties_losses": [0, 25, 0]
+      }
+    },
+    "dense": {
+      "instances": 5,
+      "orders_per_instance": 100,
+      "density_mean": 0.855313,
+      "isolate_fraction_mean": 0.0,
+      "pagerank_cv_mean": 0.031153,
+      "distance_means": {
+        "DGA-full": 8182.4,
+        "RDGA-full": 9885.12,
+        "TS": 8114.48,
+        "TS-network": 8069.12,
+        "GA": 8147.6,
+        "GA-network": 8139.2
+      },
+      "network_effect": {
+        "TS_mean_paired_distance_reduction_pct": 0.548,
+        "TS_wins_ties_losses": [9, 11, 5],
+        "GA_mean_paired_distance_reduction_pct": 0.094,
+        "GA_wins_ties_losses": [8, 12, 5]
+      }
+    },
+    "hub": {
+      "instances": 5,
+      "orders_per_instance": 100,
+      "density_mean": 0.019192,
+      "isolate_fraction_mean": 0.0,
+      "pagerank_cv_mean": 1.89733,
+      "distance_means": {
+        "DGA-full": 15383.2,
+        "RDGA-full": 18753.84,
+        "TS": 15116.96,
+        "TS-network": 15189.92,
+        "GA": 15197.84,
+        "GA-network": 15223.76
+      },
+      "network_effect": {
+        "TS_mean_paired_distance_reduction_pct": -0.498,
+        "TS_wins_ties_losses": [8, 0, 17],
+        "GA_mean_paired_distance_reduction_pct": -0.185,
+        "GA_wins_ties_losses": [10, 1, 14]
+      }
+    }
+  },
+  "limitations": [
+    "Results are synthetic and exploratory; there is no BKS for this variant.",
+    "Each structural profile has only five generated instances.",
+    "Five search seeds per instance are paired runs, not independent problem instances.",
+    "No inferential significance test or generalized algorithm classifier is claimed."
+  ]
+}

@@ -1,4 +1,4 @@
-"""Executa B0, H1--H4 nas instâncias da Zalando convertidas (sem BKS publicada).
+"""Executa B0, TS e H1--H4 nas instâncias convertidas da Zalando (sem BKS publicada).
 
 Uso: python rodar_zalando.py <pasta_convertidas> <saida.csv> [prefixos...]
 """

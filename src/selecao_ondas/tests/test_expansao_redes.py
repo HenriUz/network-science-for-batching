@@ -5,7 +5,7 @@ import numpy as np
 import scipy.sparse as sp
 
 from grafos import detectar_comunidades, metricas_centralidade
-from heuristicas import Nucleo, crescimento_guiado
+from heuristicas import Nucleo, busca_tabu, crescimento_guiado
 from instancia import Instancia, avaliar
 
 
@@ -26,6 +26,11 @@ class ExpansaoRedesTest(unittest.TestCase):
     def test_louvain_detecta_comunidades(self):
         particao = detectar_comunidades(self.grafo, "louvain", semente=7)
         self.assertGreaterEqual(len(particao), 2)
+        self.assertEqual(sum(particao.sizes()), self.grafo.vcount())
+
+    def test_infomap_detecta_comunidades(self):
+        particao = detectar_comunidades(self.grafo, "infomap", semente=7)
+        self.assertGreaterEqual(len(particao), 1)
         self.assertEqual(sum(particao.sizes()), self.grafo.vcount())
 
     def test_louvain_respeita_semente(self):
@@ -101,6 +106,46 @@ class ExpansaoRedesTest(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             crescimento_guiado(Nucleo(inst), sp.csr_matrix((1, 1)), metrica="bogus")
+
+    def test_busca_tabu_retorna_solucao_viavel_e_reprodutivel(self):
+        inst = Instancia(
+            nome="toy",
+            n_pedidos=3,
+            n_itens=2,
+            n_corredores=3,
+            pedidos=[{0: 1}, {1: 1}, {0: 1, 1: 1}],
+            corredores=[{0: 1}, {1: 1}, {0: 1, 1: 1}],
+            lb=1,
+            ub=3,
+            D=sp.csr_matrix([[1, 0], [0, 1], [1, 1]], dtype=np.int64),
+            S=sp.csr_matrix([[1, 0], [0, 1], [1, 1]], dtype=np.int64),
+        )
+
+        primeira = busca_tabu(Nucleo(inst), max_iter=4, candidatos=2)
+        segunda = busca_tabu(Nucleo(inst), max_iter=4, candidatos=2)
+
+        self.assertIsNotNone(primeira)
+        viavel, objetivo, _ = avaliar(inst, primeira.pedidos, primeira.corredores)
+        self.assertTrue(viavel)
+        self.assertAlmostEqual(objetivo, primeira.razao)
+        self.assertEqual(primeira.corredores, segunda.corredores)
+        self.assertEqual(primeira.pedidos, segunda.pedidos)
+
+    def test_busca_tabu_rejeita_parametros_nao_positivos(self):
+        inst = Instancia(
+            nome="toy",
+            n_pedidos=1,
+            n_itens=1,
+            n_corredores=1,
+            pedidos=[{0: 1}],
+            corredores=[{0: 1}],
+            lb=1,
+            ub=1,
+            D=sp.csr_matrix([[1]], dtype=np.int64),
+            S=sp.csr_matrix([[1]], dtype=np.int64),
+        )
+        with self.assertRaises(ValueError):
+            busca_tabu(Nucleo(inst), max_iter=0)
 
 
 if __name__ == "__main__":

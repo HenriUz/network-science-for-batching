@@ -1,4 +1,4 @@
-"""Compara particoes Leiden e Louvain em G_O e G_A."""
+"""Compara particoes Leiden, Louvain e Infomap em G_O e G_A."""
 from __future__ import annotations
 
 import csv
@@ -50,6 +50,9 @@ def comparar_grafo(g, nome_grafo: str, nome_instancia: str) -> list[dict]:
         t0 = time.time()
         louvain = detectar_comunidades(g, "louvain", semente=0)
         louvain_t = time.time() - t0
+        t0 = time.time()
+        infomap = detectar_comunidades(g, "infomap", semente=0)
+        infomap_t = time.time() - t0
 
         linhas.extend([
             {
@@ -72,6 +75,17 @@ def comparar_grafo(g, nome_grafo: str, nome_instancia: str) -> list[dict]:
                 "modularidade": g.modularity(louvain.membership, weights="weight"),
                 "tempo_s": round(louvain_t, 4),
                 "NMI_vs_Leiden": nmi(leiden.membership, louvain.membership),
+            },
+            {
+                "instancia": nome_instancia,
+                "grafo": nome_grafo,
+                "algoritmo": "Infomap",
+                "resolucao": 1.0,
+                "comunidades": len(infomap),
+                "comunidade_tam_med": float(np.median(infomap.sizes())),
+                "modularidade": g.modularity(infomap.membership, weights="weight"),
+                "tempo_s": round(infomap_t, 4),
+                "NMI_vs_Leiden": nmi(leiden.membership, infomap.membership),
             },
         ])
     return linhas
